@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal EV Hub</title>
+<meta name="description" content="EV accessories and repair in Nepal: LED headlights, rim and ambient lights, door logo lights, mats, mud guards, battery under-armour, 360 cameras, dash cams, screen protectors and EV chargers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{ --void:#050607; --night:#0B0D10; --snow:#F2F1EC; --ink:#16191C; --green:#1F9A1F; --glow:#45D94A; --line:#D9D8D1; --surf:#E6E5DF; --mut:#5d605b; --avbg:#16191C; }
+  html[data-theme=dark]{ --snow:#0B0D10; --ink:#F2F1EC; --line:#262B2F; --surf:#161A1D; --mut:#9AA09B; --avbg:#2A3035; color-scheme:dark }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--snow);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+  .display{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:500;letter-spacing:-.035em;line-height:.98}
+
+  /* header: name centred at the top, actions fade in after the intro */
+  header{position:fixed;z-index:30;top:0;left:0;right:0;height:84px;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;transition:color .4s}
+  header .brand{pointer-events:auto;display:block}
+  header .brand img{height:46px;display:block;transition:filter .4s;transform-origin:50% 0;will-change:transform}
+  header .side{position:absolute;top:50%;transform:translateY(-50%);display:flex;gap:22px;align-items:center;font-size:14px;opacity:0;transition:opacity .5s;pointer-events:none}
+  header .side.on{opacity:1;pointer-events:auto}
+  header .left{left:clamp(16px,4vw,48px)} header .right{right:clamp(16px,4vw,48px)}
+  header .side a{text-decoration:none}
+  /* nav: one glass pill, the section you are in is lit */
+  header .pill{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(11,13,16,.5);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  header .pill a{padding:8px 15px;border-radius:999px;opacity:.78;transition:background .25s,opacity .25s;white-space:nowrap}
+  header .pill a:hover{opacity:1;background:rgba(255,255,255,.1)}
+  header .pill a.cur{opacity:1;background:rgba(255,255,255,.16)}
+  header .sheet{display:none}
+  header .mode{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(11,13,16,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;color:inherit;display:grid;place-items:center;transition:background .25s}
+  header .mode:hover{background:rgba(255,255,255,.14)}
+  header .mode svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+  header .mode .moon{display:block} header .mode .sun{display:none}
+  html[data-theme=dark] header .mode .moon{display:none} html[data-theme=dark] header .mode .sun{display:block}
+  header.light .mode{background:rgba(255,255,255,.7);border-color:rgba(22,25,28,.12)}
+  header.light .mode:hover{background:rgba(22,25,28,.08)}
+  header .right{gap:10px}
+  /* dark mode keeps the header dark over the page sections too */
+  html[data-theme=dark] header.light{color:#fff}
+  html[data-theme=dark] header.light .brand img{filter:none}
+  html[data-theme=dark] header.light .pill,html[data-theme=dark] header.light .burger,html[data-theme=dark] header.light .mode{background:rgba(11,13,16,.55);border-color:rgba(255,255,255,.14)}
+  html[data-theme=dark] header.light .pill a:hover,html[data-theme=dark] header.light .mode:hover{background:rgba(255,255,255,.12)}
+  html[data-theme=dark] header.light .pill a.cur{background:rgba(255,255,255,.16)}
+  html[data-theme=dark] header.light::before{background:linear-gradient(rgba(11,13,16,.9),rgba(11,13,16,0))}
+  html[data-theme=dark] header.light .sheet{background:rgba(11,13,16,.92);border-color:rgba(255,255,255,.14)}
+  html[data-theme=dark] header.light .sheet a.cur{background:rgba(255,255,255,.14)}
+  body{transition:background-color .4s,color .4s}
+  header .burger{display:none;pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(11,13,16,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;position:relative;color:inherit}
+  header .burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,top .3s}
+  header .burger i:first-child{top:16px} header .burger i:last-child{top:24px}
+  header .burger[aria-expanded=true] i:first-child{top:20px;transform:rotate(45deg)} header .burger[aria-expanded=true] i:last-child{top:20px;transform:rotate(-45deg)}
+  header.light{color:var(--ink)} header.light .brand img{filter:invert(1) hue-rotate(180deg)}
+  header.light .pill,header.light .burger{background:rgba(255,255,255,.7);border-color:rgba(22,25,28,.12)}
+  header.light .pill a:hover{background:rgba(22,25,28,.06)} header.light .pill a.cur{background:rgba(22,25,28,.1)}
+  header::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,6,7,.75),rgba(5,6,7,0));opacity:0;transition:opacity .4s}
+  header.solid::before{opacity:1}
+  header.light::before{background:linear-gradient(rgba(242,241,236,.95),rgba(242,241,236,0))}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff !important;opacity:1 !important;font-weight:700;font-size:14px;
+       padding:12px 18px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+  .btn:hover{background:#178417}
+  .btn.glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+  .btn.glass:hover{background:rgba(255,255,255,.18)}
+  @media (max-width:760px){
+    header .burger{display:block}
+    header .pill{display:none}
+    header .sheet{display:flex;flex-direction:column;position:absolute;top:60px;left:0;width:min(260px,calc(100vw - 32px));padding:8px;border-radius:20px;background:rgba(11,13,16,.88);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+    header .sheet.open{opacity:1;transform:none;pointer-events:auto}
+    header .sheet a{padding:13px 14px;font-size:16px;border-radius:12px;opacity:.85}
+    header .sheet a.cur{background:rgba(255,255,255,.14);opacity:1}
+    header.light .sheet{background:rgba(255,255,255,.95);border-color:rgba(22,25,28,.12)}
+    header.light .sheet a.cur{background:rgba(22,25,28,.08)}
+    header .brand img{height:32px}
+  }
+
+  /* pinned 3D story */
+  #story{position:relative;height:100vh;height:100svh;overflow:hidden;color:#fff;background:var(--void)}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #loading{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.55);display:grid;gap:10px;justify-items:center}
+  #loading i{display:block;width:160px;height:1px;background:rgba(255,255,255,.15);overflow:hidden}
+  #loading b{display:block;height:100%;width:0;background:#fff;transition:width .2s}
+  .hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.55);display:grid;justify-items:center;gap:10px}
+  .hint i{display:block;width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0));animation:drop 1.8s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  @media (prefers-reduced-motion:reduce){ .hint i{animation:none} }
+
+  .panel{position:absolute;left:clamp(20px,6vw,88px);top:50%;transform:translateY(-50%);max-width:420px;opacity:0;pointer-events:none}
+  .panel.on{pointer-events:auto}
+  .panel h2{font-size:clamp(34px,4.4vw,58px)}
+  .panel p{margin-top:18px;color:rgba(255,255,255,.72);font-size:clamp(15px,1.25vw,18px);line-height:1.55;max-width:36ch}
+  .panel small{display:block;margin-bottom:14px;color:var(--glow);font-size:14px;font-weight:500}
+  .row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+
+  .tag{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
+  .tag .dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 6px rgba(69,217,74,.18),0 0 16px var(--glow)}
+  .tag .stem{position:absolute;left:0;top:0;width:44px;height:1px;background:rgba(255,255,255,.6);transform-origin:0 0}
+  .tag .box{position:absolute;left:0;top:0;white-space:nowrap;padding:8px 12px;border-radius:10px;
+            background:rgba(11,13,16,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16)}
+  .tag .box b{display:block;font-size:13px;font-weight:700}
+  .tag .box span{font-size:12px;color:rgba(255,255,255,.65)}
+
+  .rail{position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);display:grid;gap:8px;opacity:0;transition:opacity .4s}
+  .rail.on{opacity:1}
+  .rail i{display:block;width:3px;height:26px;border-radius:3px;background:rgba(255,255,255,.2);transition:background .3s,height .3s}
+  .rail i.on{background:#fff;height:40px}
+  @media (max-width:760px){
+    .panel{top:auto;bottom:20px;left:16px;right:16px;transform:none;max-width:none;padding:18px;border-radius:16px;
+           background:rgba(11,13,16,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
+    .panel p{margin-top:8px;font-size:14px;line-height:1.45}
+    .panel h2{font-size:28px}
+    .panel small{margin-bottom:8px;font-size:13px}
+    .panel .row{margin-top:14px}
+    .hint{bottom:18px}
+    .rail{display:none}
+    .tag .box span{display:none}
+    .tag .box{padding:5px 9px}
+    #tags.all .box,#tags.all .stem{display:none}
+  }
+
+  /* statement */
+  .statement{background:var(--void);color:#fff;padding:clamp(100px,18vh,200px) clamp(20px,6vw,88px)}
+  .statement p{max-width:1100px;font-size:clamp(30px,4.6vw,64px)}
+  .statement .w{opacity:.16}
+
+  /* products grid with crosshairs */
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  section.products{padding:clamp(90px,14vh,150px) 0}
+  .products h2,.repair h2{font-size:clamp(32px,4.2vw,56px);text-align:center;max-width:16ch;margin:0 auto}
+  .products .lead,.repair .lead{text-align:center;color:var(--mut);margin:18px auto 0;max-width:52ch;line-height:1.55;font-size:17px}
+  .gh{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:600;letter-spacing:-.02em;font-size:22px;margin:72px 0 18px}
+  .gh span{display:block;margin-top:6px;font-family:"DM Sans",sans-serif;font-size:15px;font-weight:400;letter-spacing:0;color:var(--mut)}
+  .grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .cell{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(22px,2.4vw,36px);min-height:290px;display:flex;flex-direction:column}
+  .cell::after{content:"+";position:absolute;right:-7px;bottom:-12px;font-size:18px;color:#a9a9a2;font-weight:300;line-height:1}
+  .cell .sw{width:56px;height:56px;border-radius:14px;margin-bottom:auto}
+  .cell h3{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:600;letter-spacing:-.02em;font-size:clamp(20px,1.7vw,24px);margin-top:40px}
+  .cell p{color:var(--mut);margin-top:10px;line-height:1.55;max-width:40ch}
+  .cell a{margin-top:18px;font-weight:700;font-size:15px;color:var(--green);text-underline-offset:4px}
+  @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .cell{min-height:0;display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:20px 18px}
+    .cell .sw{grid-row:span 3;width:48px;height:48px;border-radius:12px;margin:0}
+    .cell h3{margin-top:0;font-size:19px} .cell p{margin-top:4px;font-size:15px} .cell a{margin-top:8px;font-size:14px}
+    .gh{margin-top:52px}
+  }
+
+  section.repair{padding:0 0 clamp(90px,14vh,150px)}
+  section.about{padding:0 0 clamp(90px,14vh,150px)}
+  .about .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,88px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(56px,9vh,96px)}
+  .about h2{font-size:clamp(32px,4.2vw,56px);max-width:13ch}
+  .about .story p{margin-top:20px;color:var(--mut);line-height:1.6;font-size:17px;max-width:46ch}
+  .about .est{margin-top:30px;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--surf)}
+  .about .est::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .team{list-style:none;display:grid;gap:14px}
+  .member{display:flex;align-items:flex-start;gap:20px;background:var(--surf);border-radius:22px;padding:22px 26px}
+  .member .av{position:relative;overflow:hidden;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--avbg);color:#fff;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:500;font-size:28px;letter-spacing:-.02em;box-shadow:0 0 0 2px var(--snow),0 0 0 4px var(--green)}
+  .member .av::before{content:attr(data-i)} .member .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .member h3{font-size:21px;font-weight:700}
+  .member .role{margin-top:3px;color:var(--green);font-weight:700;font-size:14px}
+  .member .what{margin-top:8px;color:var(--mut);font-size:15px;line-height:1.5}
+  @media (max-width:860px){ .about .cols{grid-template-columns:1fr} .about h2{max-width:none} }
+  @media (max-width:520px){ .member{padding:18px 18px;gap:16px} .member .av{width:64px;height:64px;font-size:22px} }
+  .steps{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s;list-style:none}
+  .step{background:var(--surf);border-radius:20px;padding:26px 24px 30px;counter-increment:s}
+  .step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--avbg);color:#fff;font-weight:700;font-size:14px}
+  .step h3{margin-top:40px;font-size:19px}
+  .step p{margin-top:8px;color:var(--mut);line-height:1.5;font-size:15px}
+  @media (max-width:900px){ .steps{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr} }
+
+  .contact{--cbg:#FFFFFF;--ccard:#F7F7F5;--cfield:#FFFFFF;--cline:#E2E2DD;--ctile:#EAF6EA;--ctext:#16191C;--cmut:#62666A;
+    background:var(--cbg);color:var(--ctext);padding:clamp(88px,12vh,140px) 0 40px}
+  html[data-theme=dark] .contact{--cbg:#0B0D10;--ccard:#121619;--cfield:#0B0D10;--cline:#2A3035;--ctile:#14261A;--ctext:#F2F1EC;--cmut:#9AA09B}
+  .cwrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,7vw,120px);align-items:start}
+  .cbadge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--cline);border-radius:10px;font-size:15px;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .cbadge svg{width:17px;height:17px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .contact h2{margin-top:26px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:clamp(40px,4.6vw,66px);line-height:1.08;letter-spacing:-.03em;max-width:13ch}
+  .contact .intro{margin-top:22px;color:var(--cmut);font-size:clamp(17px,1.5vw,20px);line-height:1.6;max-width:36ch}
+  .cinfo{list-style:none;margin-top:clamp(36px,5vw,56px);display:grid;gap:26px}
+  .cinfo a{display:flex;align-items:center;gap:20px;text-decoration:none;color:inherit}
+  .cinfo .tile{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--ctile);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .cinfo .tile svg{width:28px;height:28px;fill:var(--green)}
+  .cinfo small{display:block;font-size:16px;color:var(--cmut)}
+  .cinfo strong{display:block;margin-top:4px;font-size:clamp(18px,1.7vw,23px);font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .cinfo a:hover strong{color:var(--green)}
+  .quote{background:var(--ccard);border:1px solid var(--cline);border-radius:30px;padding:clamp(26px,3.4vw,50px);display:grid;gap:22px}
+  .quote .row2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
+  .quote label.f{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1px;row-gap:9px;font-size:17px;font-weight:500;color:var(--ctext)}
+  .quote label.f > .t,.quote label.f > textarea,.quote label.f > .tel{flex:1 0 100%}
+  .quote label.f i{font-style:normal;color:var(--cmut)}
+  .quote .t,.quote textarea,.quote select{font:inherit;font-size:16px;font-weight:400;color:var(--ctext);background:var(--cfield);border:1px solid var(--cline);border-radius:10px;padding:13px 15px;width:100%;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:border-color .2s,box-shadow .2s}
+  .quote textarea{resize:vertical;min-height:150px}
+  .quote .t::placeholder,.quote textarea::placeholder{color:#8d9095}
+  .quote .t:focus,.quote textarea:focus,.quote .tel:focus-within{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(31,154,31,.2)}
+  .quote .tel{display:flex;align-items:stretch;background:var(--cfield);border:1px solid var(--cline);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:border-color .2s,box-shadow .2s}
+  .quote .tel select{width:auto;border:0;box-shadow:none;border-right:1px solid var(--cline);border-radius:10px 0 0 10px;padding:13px 10px 13px 14px;background:transparent;cursor:pointer}
+  .quote .tel select:focus{outline:none}
+  .quote .tel .t{border:0;box-shadow:none;border-radius:0 10px 10px 0;background:transparent}
+  .quote .t:user-invalid,.quote textarea:user-invalid{border-color:#d64545}
+  .quote .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}
+  .quote .btn{font-family:inherit;border:0;cursor:pointer;padding:15px 28px;font-size:17px;font-weight:600;border-radius:10px;box-shadow:0 8px 18px rgba(31,154,31,.28),inset 0 1px 0 rgba(255,255,255,.2)}
+  .quote .note{font-size:14px;color:var(--cmut);margin:0;max-width:34ch;line-height:1.45}
+  .quote .note.sent{color:var(--green);font-weight:600}
+  .contact .fine{border-top-color:var(--cline);color:var(--cmut)}
+  .contact .fine img{filter:invert(1) hue-rotate(180deg)}
+  html[data-theme=dark] .contact .fine img{filter:none}
+  .fine{margin-top:clamp(72px,10vw,120px);padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,.45)}
+  .fine img{height:40px}
+  @media (max-width:900px){ .cwrap{grid-template-columns:1fr} .contact h2{max-width:none} }
+  @media (max-width:520px){ .quote .row2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <nav class="side left" id="navL" aria-label="Main">
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+    <div class="pill"><a href="#products">Parts</a><a href="#repair">Repair</a></div>
+    <div class="sheet" id="sheet"><a href="#products">Parts</a><a href="#repair">Repair</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
+  </nav>
+  <a class="brand" href="#story" aria-label="Nepal EV Hub home"><img src="assets/logo_white_text.svg" alt="Nepal EV Hub"></a>
+  <nav class="side right" id="navR" aria-label="Company"><div class="pill"><a href="#about">About us</a><a href="#contact">Contact</a></div>
+    <button class="mode" id="mode" aria-label="Switch to dark mode" title="Dark / light"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button></nav>
+</header>
+
+<main>
+<section id="story" aria-label="Take the car apart">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="loading"><span id="loadTxt">Warming up the lights</span><i><b id="loadBar"></b></i></div>
+  <div class="hint" id="hint">Scroll<i></i></div>
+
+  <div class="panel" data-at="1">
+    <small>Nepal EV Hub</small>
+    <h2 class="display">Lit, armoured and looked after.</h2>
+    <p>Accessories, protection and repairs for electric cars in Nepal. Keep scrolling to see every part we fit.</p>
+  </div>
+  <div class="panel" data-at="2">
+    <small>Headlights</small>
+    <h2 class="display">See further at night.</h2>
+    <p>LED headlight and light-bar upgrades for popular EV models, supplied and fitted in our workshop.</p>
+  </div>
+  <div class="panel" data-at="3">
+    <small>Rim lights</small>
+    <h2 class="display">Wheels that glow.</h2>
+    <p>LED rings mounted inside the rim. Choose your colour and stand out after dark.</p>
+  </div>
+  <div class="panel" data-at="4">
+    <small>Interior ambient light</small>
+    <h2 class="display">A calmer cabin.</h2>
+    <p>Soft LED strips along the dashboard and doors, in whatever colour suits your drive home.</p>
+  </div>
+  <div class="panel" data-at="5">
+    <small>Boot mat</small>
+    <h2 class="display">A boot that wipes clean.</h2>
+    <p>A boot mat cut to the shape of your boot floor, so shopping, spills and muddy bags never touch the carpet.</p>
+  </div>
+  <div class="panel" data-at="6">
+    <small>Floor mats</small>
+    <h2 class="display">Mats cut for your car.</h2>
+    <p>Through the boot and into the cabin: front and rear floor mats, cut to your model so they sit flat and stay put.</p>
+  </div>
+  <div class="panel" data-at="7">
+    <small>Screen protector and dash cam</small>
+    <h2 class="display">Clear screen. Eyes on the road.</h2>
+    <p>Tempered glass fitted flush to the centre screen, and a dash cam tucked behind the mirror where you never see it.</p>
+  </div>
+  <div class="panel" data-at="8">
+    <small>Door logo light</small>
+    <h2 class="display">Open the door. Light the ground.</h2>
+    <p>A small projector inside the door shines a sharp logo on the ground every time the door opens.</p>
+  </div>
+  <div class="panel" data-at="9">
+    <small>Under-armour and mud guards</small>
+    <h2 class="display">Armour for the battery.</h2>
+    <p>A metal shield under the floor takes the rocks and potholes. Mud guards behind each wheel keep stones off the paint.</p>
+  </div>
+  <div class="panel" data-at="10">
+    <small>360° camera and charging</small>
+    <h2 class="display">See all around. Charge at home.</h2>
+    <p>Four cameras joined into one top-down view for tight parking, and home or portable chargers for the battery.</p>
+  </div>
+  <div class="panel" data-at="11">
+    <small>Everything we fit</small>
+    <h2 class="display">Every upgrade. One visit.</h2>
+    <p>Mix and match. We supply each part and fit it, usually the same day.</p>
+    <div class="row"><a class="btn" href="#products">See all parts</a><a class="btn glass" href="#contact">Get a quote</a></div>
+  </div>
+  <div class="panel" data-at="12">
+    <small>Workshop</small>
+    <h2 class="display">And when it breaks, we fix it.</h2>
+    <p>Fault finding, electrical repairs and installs, done by people who work on EVs every day.</p>
+    <div class="row"><a class="btn" href="#repair">How repairs work</a></div>
+  </div>
+  <div class="panel" data-at="13">
+    <small>Nepal EV Hub</small>
+    <h2 class="display">Drive in. We'll take it from here.</h2>
+    <p>Book a fitting or a repair. Call or message us and we'll find you a time.</p>
+    <div class="row"><a class="btn" href="tel:+9779813136342">Call us</a><a class="btn glass" href="#contact">Get a quote</a></div>
+  </div>
+
+  <div id="tags"></div>
+  <div class="rail" id="rail" aria-hidden="true"></div>
+</section>
+
+<section class="statement" aria-label="About us">
+  <p class="display" id="say">We sell the lights, mats, armour, cameras and chargers that make an electric car yours, and we repair the car they go on.</p>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <h2 class="display">Parts we supply and fit</h2>
+    <p class="lead">Tell us your car model and we'll tell you what fits, what it costs, and how long fitting takes.</p>
+    <h3 class="gh">Lighting<span>Seen from the road, felt from the driver’s seat.</span></h3>
+    <div class="grid">
+      <div class="cell">
+        <div class="sw" style="background:radial-gradient(circle at 35% 35%,#fff,#cfe3ff 40%,#8fb4e8)"></div>
+        <h3>LED headlights</h3><p>LED headlight and light-bar upgrades that light more of the road ahead.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:radial-gradient(circle,transparent 46%,#45D94A 48%,#45D94A 56%,transparent 58%),#1C2127"></div>
+        <h3>Rim lights</h3><p>LED rings fitted inside the wheels, in your choice of colour.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:linear-gradient(135deg,#8a5cff,#ff5ca8 50%,#ffb35c)"></div>
+        <h3>Interior ambient light</h3><p>LED strips for the dashboard and door panels.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:radial-gradient(ellipse 60% 40% at 50% 62%,#f2fff2 0 14%,#45D94A 32%,rgba(69,217,74,0) 66%),#0B0D10"></div>
+        <h3>Door logo light</h3><p>A projector in the door that shines a logo on the ground when the door opens.</p><a href="#contact">Ask for a price</a>
+      </div>
+    </div>
+    <h3 class="gh">Protection<span>Keeps the cabin clean and the underside in one piece.</span></h3>
+    <div class="grid">
+      <div class="cell">
+        <div class="sw" style="background:repeating-linear-gradient(45deg,#2b2f33 0 4px,#15181b 4px 8px);box-shadow:inset 0 0 0 4px #1F9A1F"></div>
+        <h3>Floor mats</h3><p>Front and rear mats cut to your model’s footwells, with a raised edge that holds dirt and water.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:repeating-linear-gradient(45deg,#2b2f33 0 4px,#15181b 4px 8px);box-shadow:inset 0 0 0 4px #1F9A1F"></div>
+        <h3>Boot mat</h3><p>A mat cut to your boot floor, so shopping, spills and muddy bags never touch the carpet.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:repeating-linear-gradient(90deg,#9aa0a4 0 6px,#6b7176 6px 12px)"></div>
+        <h3>Under-armour battery protector</h3><p>A metal skid plate that shields the battery pack from below.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:linear-gradient(180deg,#26292c 0 66%,#1F9A1F 66% 76%,#26292c 76%)"></div>
+        <h3>Mud guards</h3><p>Flaps behind each wheel that stop stones and mud hitting the paint.</p><a href="#contact">Ask for a price</a>
+      </div>
+    </div>
+    <h3 class="gh">Cameras and charging<span>See around the car, record the road, and charge at home.</span></h3>
+    <div class="grid">
+      <div class="cell">
+        <div class="sw" style="background:radial-gradient(circle,#0b0d10 0 20%,#454c53 22% 32%,transparent 34%),conic-gradient(rgba(69,217,74,.95),rgba(69,217,74,0) 30%,rgba(69,217,74,0)),#16191c"></div>
+        <h3>360° camera</h3><p>Cameras front, back and under each mirror, joined into a top-down view for tight parking.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:radial-gradient(circle at 62% 50%,#7fb2ff 0 7%,#0b0d10 9% 20%,#30363c 22% 100%)"></div>
+        <h3>Dash cam</h3><p>Records the road ahead, so you have footage if something happens.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:linear-gradient(135deg,rgba(255,255,255,.85) 0 18%,rgba(190,225,255,.45) 20% 38%,#1b2026 40%)"></div>
+        <h3>Screen protector</h3><p>Tempered glass for the centre screen that cuts glare and takes the scratches.</p><a href="#contact">Ask for a price</a>
+      </div>
+      <div class="cell">
+        <div class="sw" style="background:linear-gradient(#e4e6e8 0 58%,#45D94A 58% 66%,#e4e6e8 66%);box-shadow:inset 0 0 0 1px #c9cbcd"></div>
+        <h3>EV chargers</h3><p>Home wall chargers and portable chargers, supplied and installed.</p><a href="#contact">Ask for a price</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="repair" id="repair">
+  <div class="wrap">
+    <h2 class="display">How a repair works</h2>
+    <p class="lead">No guessing and no surprise bills. You hear what's wrong and what it costs before we start.</p>
+    <ol class="steps">
+      <li class="step"><h3>Bring it in</h3><p>Call or message us and drive the car to the workshop.</p></li>
+      <li class="step"><h3>We find the fault</h3><p>We test the car and find what's actually wrong.</p></li>
+      <li class="step"><h3>You approve the quote</h3><p>We explain the fix and the price. Nothing starts until you say yes.</p></li>
+      <li class="step"><h3>We fix it</h3><p>Repaired, tested, and handed back with an explanation of the work.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="cols">
+      <div class="story">
+        <h2 class="display">About Nepal EV Hub</h2>
+        <p>We started in 2026 to look after electric cars in Nepal. We supply the lights, mats, armour, cameras and chargers that make an EV yours, fit them properly, and repair the car when something goes wrong.</p>
+        <p>One team, one workshop, and a clear price before any work starts.</p>
+        <span class="est">Established 2026</span>
+      </div>
+      <ul class="team" id="team" aria-label="Key members">
+        <li class="member"><span class="av" data-i="BT"><img src="assets/team/basant.jpg" alt="Basant Tamang" loading="lazy" onerror="this.remove()"></span><div><h3>Basant Tamang</h3><p class="role">Chief Executive Officer</p><p class="what">Leads the company and sets its direction. Looks after our suppliers and partners and makes sure every customer is treated well.</p></div></li>
+        <li class="member"><span class="av" data-i="ST"><img src="assets/team/sachin.jpg" alt="Sachin Thing" loading="lazy" onerror="this.remove()"></span><div><h3>Sachin Thing</h3><p class="role">Chief Financial Officer</p><p class="what">Looks after pricing, budgets and payments, so every quote is clear and fair before any work starts.</p></div></li>
+        <li class="member"><span class="av" data-i="AL"><img src="assets/team/aashish.jpg" alt="Aashish Lama" loading="lazy" onerror="this.remove()"></span><div><h3>Aashish Lama</h3><p class="role">Chief Marketing Officer</p><p class="what">Runs our brand and marketing. Helps customers find us and choose the right upgrades for their car.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cwrap">
+      <div>
+        <span class="cbadge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span>
+        <h2>How can we help you today?</h2>
+        <p class="intro">Tell us your car and what you need. We reply with a price and a fitting time, or call us and talk to the team.</p>
+        <ul class="cinfo">
+          <li><a href="mailto:nepalrvhub4@gmail.com"><span class="tile"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v.3l-9 5.6-9-5.6z"/><path d="M3 9.2V17.5A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.2l-8.5 5.3a1 1 0 0 1-1 0z"/></svg></span><span><small>Email:</small><strong>nepalrvhub4@gmail.com</strong></span></a></li>
+          <li><a href="tel:+9779813136342"><span class="tile"><svg viewBox="0 0 24 24"><path d="M6.6 3.2 9 2.6a1.3 1.3 0 0 1 1.5.8l1.2 3a1.3 1.3 0 0 1-.4 1.5L9.6 9.3a10.5 10.5 0 0 0 5.1 5.1l1.4-1.7a1.3 1.3 0 0 1 1.5-.4l3 1.2a1.3 1.3 0 0 1 .8 1.5l-.6 2.4a2 2 0 0 1-2 1.6C10.2 19 5 13.8 5 5.2a2 2 0 0 1 1.6-2z"/><path d="M14.5 3.5a6.5 6.5 0 0 1 6 6M14.5 6.6a3.5 3.5 0 0 1 2.9 2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--green)"/></svg></span><span><small>Phone:</small><strong>+977 981-3136342</strong></span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Suryabinayak+Bhaktapur+Nepal" target="_blank" rel="noopener"><span class="tile"><svg viewBox="0 0 24 24"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.4 6.4 11.6 6.7 11.9a1.2 1.2 0 0 0 1.6 0c.3-.3 6.7-6.5 6.7-11.9A7.5 7.5 0 0 0 12 2zm0 10.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg></span><span><small>Location:</small><strong>Suryabinayak-6, Bhaktapur, Nepal</strong></span></a></li>
+        </ul>
+      </div>
+      <form class="quote" id="quote" novalidate>
+        <div class="row2">
+          <label class="f">First name<i>*</i><input class="t" name="first" autocomplete="given-name" required></label>
+          <label class="f">Last name<i>*</i><input class="t" name="last" autocomplete="family-name" required></label>
+        </div>
+        <label class="f">Email<i>*</i><input class="t" type="email" name="email" autocomplete="email" placeholder="Enter email" required></label>
+        <label class="f">Phone number<i>*</i>
+          <span class="tel"><select name="cc" aria-label="Country code"><option value="+977">NP +977</option><option value="+91">IN +91</option><option value="+971">AE +971</option><option value="+61">AU +61</option><option value="+44">UK +44</option><option value="+1">US +1</option></select><input class="t" type="tel" name="phone" autocomplete="tel-national" placeholder="Enter phone number" required></span>
+        </label>
+        <label class="f">Car model<input class="t" name="car" placeholder="For example, Zeekr 7X"></label>
+        <label class="f">Message<i>*</i><textarea name="msg" placeholder="Parts you want fitted, a fault to check, or a question..." required></textarea></label>
+        <div class="send"><button class="btn" type="submit">Submit</button><p class="note" id="qnote">Opens your email app with the message ready to send.</p></div>
+      </form>
+    </div>
+    <div class="fine">
+      <img src="assets/logo_white_text.svg" alt="Nepal EV Hub">
+      <span>© 2026 Nepal EV Hub</span>
+      <span class="credit">Developed by <a href="https://basanttamang.com.np" target="_blank" rel="noopener">Basant Tamang</a></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+const makeLoader = () => new GLTFLoader().setDRACOLoader(draco);
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
+
+gsap.registerPlugin(ScrollTrigger);
+const MODEL_URL = 'assets/suv.glb';   // built in Blender: blender/build_suv.py
+const STAGES = 13;
+const MOBILE = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches;
+ScrollTrigger.config({ ignoreMobileResize: true });   // phone address bar showing/hiding must not re-measure the pin
+
+// ---------------- renderer / scene ----------------
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+let PR = Math.min(Math.max(devicePixelRatio, matchMedia('(min-width: 900px)').matches ? 1.25 : 1), 1.75);   // MSAA does the edge work; >1.5 costs fps
+const PR_MAX = PR; renderer.setPixelRatio(PR);
+renderer.toneMapping = THREE.NeutralToneMapping;      // true-to-life colour, soft highlight roll-off
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.localClippingEnabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050607);
+scene.environment = (() => {        // soft overcast sky: bright zenith, pale horizon, warm sun patch, dark ground
+  const sky = new THREE.Scene();
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 64, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: `varying vec3 vP;
+      void main(){
+        float h = vP.y;
+        vec3 zen = vec3(0.30,0.33,0.37), hor = vec3(0.42,0.43,0.44), gnd = vec3(0.04,0.04,0.045);
+        vec3 c = h > 0. ? mix(hor, zen, pow(h, 0.6)) : mix(hor * 0.55, gnd, pow(-h, 0.45));
+        vec3 sun = normalize(vec3(0.5, 0.62, 0.6));
+        gl_FragColor = vec4(c, 1.);
+      }` }));
+  sky.add(dome);
+  const box = (w, h, x, y, z, k) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k * 0.98), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); sky.add(m);
+  };
+  box(30, 9, 0, 24, 0, 1.5);        // overhead softbox: highlight along roof and bonnet
+  box(34, 1.6, 0, 6, 22, 1.3);      // front strip
+  box(34, 1.6, 22, 4.5, 0, 1.5);    // side strips: crisp shoulder line along the doors
+  box(34, 1.6, -22, 4.5, 0, 1.2);
+  box(34, 1.0, 20, 1.2, 9, 0.9);    // low kicker: lower door highlight
+  box(34, 1.0, -20, 1.2, -9, 0.7);
+  return new THREE.PMREMGenerator(renderer).fromScene(sky, 0.02).texture;
+})();
+const STRIP_ENV = scene.environment;   // showroom softboxes: kept for the paint's clear coat after the natural HDR takes over
+scene.environmentIntensity = 0;
+scene.fog = new THREE.Fog(0x050607, 12, 34);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+// photographic studio lighting, rendered in Blender (blender/studio_hdri.py); procedural sky above is the stand-in until it loads
+{
+  const useHdr = url => new RGBELoader().setDataType(THREE.FloatType).load(url, tex => {
+    // cap the sun spot so glossy parts never flash small white glints as the car turns
+    const d = tex.image.data, CAP = 1.8;
+    for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]); if (m > CAP) { const k = CAP / m; d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; } }
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(tex).texture; tex.dispose(); pm.dispose();
+  });
+  if (location.protocol === 'file:') {
+    const s = document.createElement('script'); s.src = 'assets/studio-hdr.js';
+    s.onload = () => useHdr('data:application/octet-stream;base64,' + window.STUDIO_HDR_BASE64);
+    document.head.appendChild(s);
+  } else useHdr('assets/studio.hdr');
+}
+
+const key = new THREE.DirectionalLight(0xfff0dc, 0); key.position.set(5, 8, 6); key.castShadow = true;
+key.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048); key.shadow.radius = 5; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; scene.add(key);
+const rimL = new THREE.DirectionalLight(0xdfe8f5, 0); rimL.position.set(-6, 3, -5); scene.add(rimL);
+const fill = new THREE.HemisphereLight(0xc9d8ec, 0x4a443c, 0); scene.add(fill);
+const greenKick = new THREE.PointLight(0x45d94a, 0, 9, 1.6); greenKick.position.set(0, 0.25, 0); scene.add(greenKick);
+// headlight throw on the floor during the intro
+const beam = new THREE.SpotLight(0xe8f2ff, 0, 14, 0.5, 0.6, 1.2); beam.position.set(0, 0.8, 2.3);
+beam.target.position.set(0, 0, 7); scene.add(beam, beam.target);
+
+// glossy reflective floor (dimmed with a tint layer above it)
+const mirror = new Reflector(new THREE.PlaneGeometry(240, 240), {
+  textureWidth: innerWidth * PR * (MOBILE ? 0.4 : 0.8), textureHeight: innerHeight * PR * (MOBILE ? 0.4 : 0.8), multisample: 0, color: 0x8a9098 });
+mirror.rotation.x = -Math.PI / 2; scene.add(mirror);
+const tint = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ color: 0x07080a, roughness: 0.9, transparent: true, opacity: 0.82 }));
+tint.rotation.x = -Math.PI / 2; tint.position.y = 0.002; tint.receiveShadow = true; scene.add(tint);
+const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.5 }));
+shadowCatcher.rotation.x = -Math.PI / 2; shadowCatcher.position.y = 0.004; shadowCatcher.receiveShadow = true; scene.add(shadowCatcher);
+
+const car = new THREE.Group(); scene.add(car);
+// Himalaya panorama painted in code; appears around the car while the camera is in the cabin
+const himal = (() => {
+  const W = MOBILE ? 2048 : 4096, H = W / 4, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const img = g.createImageData(W, H), D = img.data;
+  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  // periodic value noise in 1D (x wraps) and 2D (x wraps, y free)
+  const N = 256, tab = Float32Array.from({ length: N * N }, rnd);
+  const sm = t => t * t * (3 - 2 * t);
+  const n2 = (x, y, px) => {              // px = period in x
+    const xf = ((x % px) + px) % px, xi = Math.floor(xf), yi = Math.floor(y), tx = sm(xf - xi), ty = sm(y - yi);
+    const x0 = xi % N, x1 = ((xi + 1) % px) % N, y0 = ((yi % N) + N) % N, y1 = (y0 + 1) % N;
+    const a = tab[y0 * N + x0], b = tab[y0 * N + x1], c2 = tab[y1 * N + x0], d = tab[y1 * N + x1];
+    return a + (b - a) * tx + (c2 - a) * ty + (a - b - c2 + d) * tx * ty;
+  };
+  const f1 = (u, o) => { let v = 0, amp = 0.5, f = 8; for (let k = 0; k < 6; k++) { v += amp * n2(u * f, o + k * 17, f); amp *= 0.5; f *= 2; } return v; };   // ridge line, u in 0..1
+  const ridge = (u, o) => { let v = 0, amp = 0.55, f = 16, w = 1; for (let k = 0; k < 6; k++) { let r = 1 - Math.abs(n2(u * f, o + k * 13, f) * 2 - 1); r *= r; v += amp * r * w; w = Math.min(1, r * 1.6); amp *= 0.5; f *= 2; } return v; };   // ridged: knife-edge crests, sharp summits
+  const wrapD = (x, y) => { const d = Math.abs(x - y) % 1; return Math.min(d, 1 - d); };
+  const hor = Math.round(H * 0.68);
+  // sky
+  for (let y = 0; y < H; y++) {
+    const t = Math.min(1, y / hor), r = 74 + (232 - 74) * t ** 1.6, gg = 130 + (240 - 130) * t ** 1.4, bb = 192 + (248 - 192) * t;
+    for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; D[i] = r; D[i + 1] = gg; D[i + 2] = bb; D[i + 3] = 255; }
+  }
+  // three ranges, far to near; big massifs in front of the car (u = 0) and smaller ones round the back
+  const layers = [
+    { amp: 0.36, base: 0.10, peaks: [[0.045, 1], [0.12, 0.7], [-0.05, 0.85], [0.2, 0.6], [0.33, 0.48], [0.5, 0.55], [0.66, 0.5], [0.8, 0.62]], o: 1, snow: 0.2, haze: 0.42, rock: [112, 126, 150] },
+    { amp: 0.22, base: 0.06, peaks: [[0.04, 0.9], [-0.05, 0.8], [0.14, 0.7], [0.27, 0.55], [0.42, 0.6], [0.58, 0.52], [0.74, 0.6], [0.88, 0.7]], o: 5, snow: 0.15, haze: 0.2, rock: [78, 90, 108] },
+    { amp: 0.07, base: 0.03, peaks: [[0.1, 1], [0.3, 0.9], [0.55, 1], [0.78, 0.9], [0.96, 1]], o: 9, snow: 9, haze: 0.08, rock: [40, 56, 50] },
+  ];
+  const SC = H * 0.82;
+  for (const L of layers) {
+    const hgt = new Float32Array(W);
+    for (let x = 0; x < W; x++) {
+      const u = x / W; let env = 0;
+      for (const [px, pk] of L.peaks) env = Math.max(env, pk * Math.max(0, 1 - wrapD(u, px) / 0.055) ** 1.15);
+      hgt[x] = L.base + L.amp * (0.14 + 0.86 * env) * (0.35 + 0.8 * ridge(u, L.o));
+    }
+    const pre = new Float64Array(3 * W + 1);                                     // prefix sums (array repeated 3x for wrap)
+    for (let i = 0; i < 3 * W; i++) pre[i + 1] = pre[i] + hgt[i % W];
+    const mean = (a, b) => (pre[b + W] - pre[a + W]) / (b - a);
+    for (let x = 0; x < W; x++) {
+      const u = x / W, top = hor - hgt[x] * SC;
+      for (let y = Math.max(0, Math.floor(top)), yEnd = hor + Math.round(H * 0.03); y < yEnd; y++) {
+        const dz = (y - top) / SC;                                              // depth below the ridge line
+        // couloirs: noise stretched downhill, gives snow streaks and rock ribs
+        const gul = n2(u * 900, dz * 9 + L.o * 31, 900) * 0.6 + n2(u * 2600, dz * 22 + L.o * 7, 2600) * 0.4;
+        const rr = Math.max(2, Math.min(W - 1, Math.round(dz * SC * 0.9 + 2)));   // faces widen with depth below the crest
+        const sl = (mean(x + 1, x + rr + 1) - mean(x - rr, x)) / ((rr + 1) / W);
+        const face = Math.tanh(-sl * 0.5 + (gul - 0.5) * 0.7);                 // >0 faces the sun (from the right)
+        const snowEdge = L.snow + 0.07 * (gul - 0.5) + 0.03 * (n2(u * 60, L.o, 60) - 0.5);
+        const snowAmt = Math.min(1, Math.max(0, (hgt[x] - dz - snowEdge) / 0.025)) * (dz < hgt[x] ? 1 : 0);
+        const sh = 0.72 + 0.28 * face;
+        let r = L.rock[0], gg = L.rock[1], bb = L.rock[2];
+        r = (r + (250 - r) * snowAmt) * sh; gg = (gg + (252 - gg) * snowAmt) * sh; bb = (bb + (255 - bb) * snowAmt) * (sh * 0.9 + 0.1);
+        if (face < 0) { bb += 18 * -face * snowAmt; }                          // shadowed snow goes blue
+        const hz = L.haze;
+        const i = (y * W + x) * 4;
+        D[i] = r + (226 - r) * hz; D[i + 1] = gg + (234 - gg) * hz; D[i + 2] = bb + (244 - bb) * hz;
+      }
+    }
+    // valley mist in front of each range
+    for (let y = hor - Math.round(H * 0.06); y < hor + Math.round(H * 0.05); y++) {
+      const t = (y - (hor - H * 0.06)) / (H * 0.11), m = 0.55 * Math.sin(Math.PI * Math.min(1, t)) ** 2;
+      for (let x = 0; x < W; x++) { const i = (y * W + x) * 4, mm = m * (0.7 + 0.3 * n2(x / W * 40, y * 0.05, 40)); D[i] += (230 - D[i]) * mm; D[i + 1] += (236 - D[i + 1]) * mm; D[i + 2] += (242 - D[i + 2]) * mm; }
+    }
+  }
+  // ground fades to the dark studio floor
+  for (let y = hor; y < H; y++) { const t = Math.min(1, (y - hor) / (H * 0.12)); for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; D[i] *= 1 - 0.85 * t; D[i + 1] *= 1 - 0.85 * t; D[i + 2] *= 1 - 0.85 * t; } }
+  g.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; tex.anisotropy = 8;
+  const R = 44, mesh = new THREE.Mesh(new THREE.CylinderGeometry(R, R, R * 0.7, 96, 1, true),
+    new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+  mesh.position.y = R * 0.7 * 0.5 - R * 0.7 * (1 - 0.68) + 0.6;      // picture horizon sits at eye height
+  mesh.material.color.setScalar(1.35);                                 // brighter than white so the snow still reads through tinted glass
+  mesh.renderOrder = -1; mesh.visible = false; scene.add(mesh);
+  return mesh;
+})();
+const SKY_TOP = new THREE.Color(0x4a82c0), SKY_LOW = new THREE.Color(0x9cc3e4);
+const contact = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+  gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 5.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, opacity: 0 }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.006; scene.add(m); return m;
+})();
+
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType }));
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.8, 0.28, 0.9);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+// HDR highlights (LED bars, rims) resolve into hard stair-steps; this clean-up pass smooths every edge after tone mapping
+const smaa = new SMAAPass(1, 1); composer.addPass(smaa);
+// lens finish: soft vignette + fine film grain (applied after tone mapping)
+const finish = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAmt: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uAmt; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime) * 43758.5453); }
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      vec2 d = vUv - .5; float vig = smoothstep(.85, .25, length(d * vec2(1.15, 1.)));
+      c.rgb *= mix(1., .55 + .45 * vig, uAmt);
+      c.rgb += (h(gl_FragCoord.xy) - .5) * .028 * uAmt;
+      gl_FragColor = c;
+    }` });
+composer.addPass(finish);
+
+// ---------------- helpers ----------------
+const state = { s: 0 };
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const ramp = (s, a, b) => { const t = clamp01((s - a) / (b - a)); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const soft = (s, a, b) => { const t = clamp01((s - a) / (b - a)); return t * t * t * (t * (t * 6 - 15) + 10); };   // smootherstep: no jolt at start or end
+const cr = (a, b, c, d, t) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+
+// camera keyframes [position, target] (converted to orbit coordinates below); the SUV faces +z, its left side is +x
+const cams = [
+  [[0, 0.72, 8.6], [0, 0.72, 0]],          // 0 intro: straight at the headlights, in the dark
+  [[9.4, 1.2, 0.35], [0, 0.72, 0.15]],     // 1 reveal: full side view
+  [[3.4, 1.4, 7.4], [0, 0.8, 1.6]],        // 2 headlights
+  [[5.8, 0.85, 3.2], [1.2, 0.42, 0.6]],    // 3 rim lights
+  [[4.6, 8.0, 4.4], [0.3, 0.7, 0.2]],      // 4 ambient (from above)
+  [[0, 1.8, -3.35], [0, 0.78, -1.55]],     // 5 BOOT: behind the car, looking down into the open boot
+  [[0, 2.55, -0.25], [0, 0.4, 0.42]],     // 6 INSIDE: above the rear seats, looking down at the mats
+  [[-0.06, 1.3, -0.16], [0.02, 1.1, 0.7]], // 7 INSIDE: between the front seats, at the centre screen
+  [[4.7, 4.6, 4.4], [1.4, 0.1, 0.5]],    // 8 door logo light (out through the side)
+  [[9.4, 0.9, 7.0], [0, 1.1, 0]],          // 9 armour + mud guards (low)
+  [[6.2, 7.0, 8.4], [0.3, 0.45, -0.2]],    // 10 360 camera + charging (high, front corner)
+  [[8.2, 3.9, 8.6], [-0.35, 0.85, 0.1]],   // 11 overview (closer, clean)
+  [[-8.2, 1.5, 5.8], [0, 0.75, 0]],        // 12 repair
+  [[0, 0.72, 8.6], [0, 0.72, 0]],          // 13 head-on again, like the opening
+];
+const orbit = [];
+for (const [p, t] of cams) {
+  const dx = p[0] - t[0], dy = p[1] - t[1], dz = p[2] - t[2], r = Math.hypot(dx, dy, dz);
+  let az = Math.atan2(dx, dz); const prev = orbit[orbit.length - 1];
+  if (prev) while (az - prev[1] > Math.PI) az -= 2 * Math.PI;
+  if (prev) while (az - prev[1] < -Math.PI) az += 2 * Math.PI;
+  orbit.push([r, az, Math.asin(dy / r), t[0], t[1], t[2]]);
+}
+const camAt = u => {          // smooth Catmull-Rom spline through the keyframes, u in 0..STAGES
+  const i = Math.min(STAGES - 1, Math.floor(u)), f = u - i, K = n => orbit[Math.max(0, Math.min(STAGES, n))];
+  const a = K(i - 1), b = K(i), c = K(i + 1), d = K(i + 2);
+  return b.map((_, j) => cr(a[j], b[j], c[j], d[j], f));
+};
+
+const tagDefs = [
+  { name: 'LED headlights', sub: 'Headlights and light bar', key: 'head', stage: 2, left: true, all: true },
+  { name: 'Rim lights', sub: 'LED ring inside the wheel', key: 'ring', stage: 3, all: true },
+  { name: 'Ambient light', sub: 'Dash and door strips', key: 'amb', stage: 4 },
+  { name: 'Boot mat', sub: 'Cut to the boot floor', key: 'matB', stage: 5 },
+  { name: 'Front floor mats', sub: 'Driver and passenger', key: 'matF', stage: 6, all: true },
+  { name: 'Rear floor mat', sub: 'Rear footwell', key: 'matR', stage: 6, left: true },
+  { name: 'Screen protector', sub: 'Tempered glass, fitted flush', key: 'sheet', stage: 7, quick: true },
+  { name: 'Dash cam', sub: 'Behind the mirror', key: 'dash', stage: 7, left: true, quick: true },
+  { name: 'Door logo light', sub: 'Logo on the ground', key: 'puddle', stage: 8 },
+  { name: 'Under-armour protector', sub: 'Battery shield', key: 'plate', stage: 9, left: true, all: true },
+  { name: 'Mud guards', sub: 'Behind every wheel', key: 'guard', stage: 9 },
+  { name: '360\u00b0 camera', sub: 'Four cameras, top-down view', key: 'pod', stage: 10, left: true, all: true },
+  { name: 'EV chargers', sub: 'Home and portable', key: 'charger', stage: 10, all: true },
+];
+const tagsEl = document.getElementById('tags');
+for (const t of tagDefs) {
+  t.el = document.createElement('div'); t.el.className = 'tag' + (t.left ? ' left' : '');
+  t.el.innerHTML = `<div class="dot"></div><div class="stem"></div><div class="box"><b>${t.name}</b><span>${t.sub}</span></div>`;
+  tagsEl.appendChild(t.el); t.box = t.el.querySelector('.box'); t.stem = t.el.querySelector('.stem');
+}
+
+
+// ---------------- accessories built in code, placed on the Zeekr (front = +z, car width x +-0.97, floor y 0) ----------------
+const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 534.0 205.25\" ><path fill-rule=\"evenodd\" fill=\"#fff\" d=\"M245.38 94.35C242.57 93.50 238.63 91.51 237.00 90.13C236.24 89.49 231.52 84.94 226.50 80.03C221.48 75.12 216.42 70.25 215.25 69.21C214.08 68.17 210.52 64.75 207.34 61.60C204.16 58.45 199.66 54.08 197.34 51.89C195.02 49.69 190.23 45.08 186.69 41.64C179.00 34.16 178.63 33.92 176.40 34.85C174.94 35.46 173.90 36.98 168.51 46.50C167.77 47.81 166.91 49.21 166.61 49.62C166.30 50.04 164.51 52.96 162.63 56.12C160.74 59.29 158.12 63.67 156.81 65.88C155.50 68.08 154.01 70.49 153.50 71.25C152.99 72.01 151.97 73.75 151.24 75.12C149.84 77.73 149.23 78.76 145.80 84.28C144.66 86.12 143.32 88.31 142.84 89.15C142.35 89.99 141.71 90.98 141.41 91.34L140.88 92.01L126.58 92.07C116.67 92.11 112.20 92.04 112.01 91.86C111.73 91.58 113.07 89.16 116.51 83.75C117.43 82.31 118.74 80.17 119.43 79.00C120.12 77.83 121.68 75.21 122.90 73.17C124.13 71.14 125.67 68.55 126.35 67.42C131.00 59.61 132.66 56.87 133.86 55.00C135.22 52.88 137.08 49.67 138.87 46.38C139.39 45.41 140.80 42.99 142.00 41.00C143.20 39.01 145.68 34.84 147.51 31.75C149.33 28.66 151.13 25.68 151.51 25.12C151.88 24.57 153.12 22.32 154.26 20.12C156.80 15.21 157.70 13.78 159.62 11.64C165.41 5.18 174.88 2.47 183.79 4.72C189.10 6.06 191.87 7.81 199.29 14.48C207.26 21.66 252.31 65.69 259.55 73.38C260.45 74.34 262.42 76.31 263.91 77.76C265.40 79.21 268.09 81.91 269.88 83.76C271.67 85.61 274.71 88.74 276.62 90.71C279.91 94.08 280.09 94.32 279.63 94.65C279.23 94.94 276.53 95.00 263.26 94.98L247.38 94.97L245.38 94.35Z\"/><path fill-rule=\"evenodd\" fill=\"#2FB34A\" d=\"M303.38 94.73C298.47 94.38 292.83 91.19 289.41 86.82C288.95 86.25 286.40 83.51 283.73 80.75C278.77 75.62 278.57 75.39 278.93 75.17C279.12 75.05 338.04 74.92 367.32 74.98C377.99 75.00 380.54 75.06 380.64 75.33C380.79 75.71 377.70 81.11 374.90 85.36C371.57 90.43 368.75 92.62 363.60 94.13L361.58 94.73L333.48 94.80C318.02 94.84 304.48 94.81 303.38 94.73ZM266.54 63.71C266.08 63.55 266.00 63.39 266.14 62.94C266.71 61.14 271.18 52.69 273.92 48.25C276.49 44.07 281.63 40.89 287.38 39.92C290.05 39.46 326.75 39.64 326.75 40.11C326.75 40.27 326.35 40.84 325.86 41.37C325.07 42.24 322.86 45.28 320.93 48.17C320.54 48.74 319.61 49.91 318.85 50.75C316.96 52.88 317.19 53.41 320.03 53.48C322.93 53.54 323.45 53.98 322.28 55.43C321.86 55.95 320.63 57.50 319.53 58.88C318.44 60.25 317.00 61.96 316.32 62.68L315.10 63.99L291.10 63.96C277.91 63.94 266.85 63.83 266.54 63.71ZM326.41 63.70C326.23 63.58 326.57 63.06 327.40 62.20C328.09 61.47 329.05 60.37 329.51 59.75C329.98 59.13 331.60 57.33 333.12 55.75C338.55 50.09 338.84 48.89 334.83 48.78C333.46 48.74 333.30 48.41 334.12 47.29C334.49 46.79 335.67 45.08 336.74 43.50C337.81 41.92 338.90 40.44 339.15 40.22C339.90 39.57 378.58 39.41 378.70 40.06C378.80 40.58 375.85 46.51 373.91 49.68C373.14 50.95 372.50 52.03 372.50 52.09C372.50 52.16 371.76 53.42 370.86 54.91C367.70 60.14 364.74 62.24 358.75 63.50C357.21 63.82 326.92 64.01 326.41 63.70ZM280.60 26.40C280.47 26.07 283.25 20.45 284.26 19.00C284.50 18.66 285.05 17.70 285.50 16.88C289.04 10.29 289.92 9.08 292.98 6.64C295.76 4.42 297.58 3.42 300.17 2.68L302.12 2.13L346.75 2.10C391.50 2.07 396.73 2.13 397.26 2.66C397.48 2.88 397.22 3.56 396.23 5.41C395.51 6.77 394.75 8.21 394.54 8.62C394.34 9.04 393.97 9.66 393.73 10.01C393.48 10.37 392.42 12.33 391.35 14.39C388.21 20.46 386.37 22.68 382.77 24.69C379.00 26.80 384.11 26.61 329.31 26.69C287.28 26.75 280.72 26.71 280.60 26.40Z\"/><text x=\"2\" y=\"163\" font-family=\"Orbitron, sans-serif\" font-weight=\"700\" font-size=\"51\" textLength=\"530\" lengthAdjust=\"spacing\" fill=\"#fff\">NEPAL <tspan fill=\"#2FB34A\">EV</tspan> HUB</text>\n<text x=\"26\" y=\"201\" font-family=\"Inter, sans-serif\" font-size=\"17\" textLength=\"482\" lengthAdjust=\"spacing\" fill=\"#fff\">\u2014 EV PARTS &amp; ACCESSORIES \u2014</text></svg>";
+function makeExtras(model, get) {
+  const X = {};
+  const tread = (() => {                     // diamond rubber tread, used as a bump map
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d');
+    g.fillStyle = '#5a5a5a'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#a8a8a8';
+    for (let y = 0; y < 128; y += 16) for (let x = (y / 16) % 2 * 8 - 8; x < 128; x += 16) { g.beginPath(); g.moveTo(x, y + 8); g.lineTo(x + 8, y + 1); g.lineTo(x + 16, y + 8); g.lineTo(x + 8, y + 15); g.fill(); }
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 5); return t;
+  })();
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x2c2f33, map: tread, roughness: 0.92, bumpMap: tread, bumpScale: 2, envMapIntensity: 0.35 });
+  tread.colorSpace = THREE.SRGBColorSpace;
+  const piping = new THREE.MeshStandardMaterial({ color: 0x1f9a1f, roughness: 0.55, envMapIntensity: 0.6 });
+  const slab = (w, l, t = 0.018, r = 0.06) => {    // rounded rectangle in XY, thickness along Z
+    const sh = new THREE.Shape(), x = -w / 2, y = -l / 2;
+    sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + l - r); sh.quadraticCurveTo(x + w, y + l, x + w - r, y + l);
+    sh.lineTo(x + r, y + l); sh.quadraticCurveTo(x, y + l, x, y + l - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.005, bevelSegments: 2, curveSegments: 6 });
+    g.translate(0, 0, -t / 2); return g;
+  };
+  const mat = (w, l) => {                      // black tread mat with green edge binding
+    const g = new THREE.Group();
+    const top = new THREE.Mesh(slab(w, l), rubber); const edge = new THREE.Mesh(slab(w + 0.03, l + 0.03, 0.01, 0.075), piping);
+    edge.position.z = -0.008; g.add(top, edge); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g;
+  };
+  const place = (o, pos, rot, off) => { o.position.set(...pos); o.rotation.set(...rot); o.userData.base = o.position.clone(); o.userData.off = new THREE.Vector3(...off); model.add(o); return o; };
+  // measured on the model: footwell floors y 0.38-0.40, boot floor y 0.76, front seat backs face the rear at z -0.3 (tilted)
+  const flat = [-Math.PI / 2, 0, 0], drop = [0, 0.32, 0];
+  X.mats = [
+    place(mat(0.46, 0.5), [-0.36, 0.41, 0.6], flat, drop),                  // front passenger footwell
+    place(mat(0.46, 0.5), [0.36, 0.41, 0.6], flat, drop),                   // driver footwell
+    place(mat(1.1, 0.3), [0, 0.395, -0.37], flat, drop),                      // rear footwell
+    place(mat(1.0, 0.66), [0, 0.772, -1.7], flat, drop),                      // boot
+  ];
+  X.matF = [X.mats[0], X.mats[1]]; X.matR = [X.mats[2]]; X.matB = X.mats[3];
+
+  // the front-right door's black window-frame mesh runs on past the door along the whole roofline; when the door swings open it
+  // sticks out as a long curve. Keep only the part that belongs to the door (local z above -0.2).
+  model.traverse(o => {
+    if (!(o.isMesh && o.name === 'DoorFR_1')) return;
+    const g = o.geometry, P = g.attributes.position, I = g.index; if (!I) return;
+    const keep = [];
+    for (let i = 0; i < I.count; i += 3) {
+      const a = I.getX(i), b = I.getX(i + 1), c = I.getX(i + 2);
+      if ((P.getZ(a) + P.getZ(b) + P.getZ(c)) / 3 > -0.2) keep.push(a, b, c);
+    }
+    g.setIndex(keep); g.computeBoundingSphere(); g.computeBoundingBox();
+  });
+  // brand: the original ZEEKR lettering and wheel badge are covered with Nepal EV Hub
+  {
+    model.traverse(o => { if (o.isMesh && o.name === 'Body_13' && o.material && o.material.name === 'glow') o.visible = false; });   // tailgate lettering
+    const aniso = 8;
+    // tailgate text
+    const tc = document.createElement('canvas'); tc.width = 1536; tc.height = 160; const tg = tc.getContext('2d');
+    tg.fillStyle = '#eceff1'; tg.textAlign = 'center'; tg.textBaseline = 'middle';
+    tg.font = '700 96px Archivo, "DM Sans", Arial, sans-serif'; try { tg.letterSpacing = '14px'; } catch (e) {}
+    tg.fillText('NEPAL EV HUB', 768 + 7, 84);
+    const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace; tt.anisotropy = aniso;
+    const rear = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.03), new THREE.MeshBasicMaterial({ map: tt, transparent: true, toneMapped: false }));
+    const rn = new THREE.Vector3(0, 0.85, -0.53).normalize();
+    rear.position.set(0, 1.262, -2.166).addScaledVector(rn, 0.004);
+    rear.up.set(0, 0.53, 0.85); rear.lookAt(rear.position.clone().add(rn)); model.add(rear); X.rearBadge = rear;
+    // steering wheel hub: the company mark as a raised metal badge on matte leather, lit like the rest of the cabin
+    const mk = () => { const c = document.createElement('canvas'); c.width = c.height = 512; return c; };
+    const cc = mk(), cg = cc.getContext('2d'), mc = mk(), mg = mc.getContext('2d');
+    const base = cg.createRadialGradient(256, 230, 20, 256, 256, 256); base.addColorStop(0, '#26282b'); base.addColorStop(1, '#141517');
+    cg.fillStyle = base; cg.fillRect(0, 0, 512, 512);
+    mg.fillStyle = 'rgb(0,215,0)'; mg.fillRect(0, 0, 512, 512);          // roughness (G) .84, metalness (B) 0 on the leather
+    const ct = new THREE.CanvasTexture(cc), mt = new THREE.CanvasTexture(mc), bt = new THREE.CanvasTexture(mc);
+    ct.colorSpace = THREE.SRGBColorSpace; for (const t of [ct, mt, bt]) t.anisotropy = aniso;
+    const im = new Image();
+    im.onload = () => {
+      const tmp = document.createElement('canvas'); tmp.width = 1068; tmp.height = 411; tmp.getContext('2d').drawImage(im, 0, 0, 1068, 411);
+      const sw = 310, sh = 105, dw = 380, dh = dw * sh / sw, dx = 256 - dw / 2, dy = 256 - dh / 2 - 4;
+      cg.drawImage(tmp, 200, 0, sw * 2, sh * 2, dx, dy, dw, dh);
+      // metal mask: the mark only, shiny and metallic
+      const sh2 = mk(), sg2 = sh2.getContext('2d'); sg2.drawImage(tmp, 200, 0, sw * 2, sh * 2, dx, dy, dw, dh);
+      sg2.globalCompositeOperation = 'source-in'; sg2.fillStyle = 'rgb(0,70,255)'; sg2.fillRect(0, 0, 512, 512);
+      mg.drawImage(sh2, 0, 0);
+      ct.needsUpdate = mt.needsUpdate = bt.needsUpdate = true;
+    };
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LOGO_SVG);
+    const hub = new THREE.Mesh(new THREE.CircleGeometry(0.05, 64), new THREE.MeshStandardMaterial({ map: ct, roughnessMap: mt, metalnessMap: mt, roughness: 1, metalness: 1, bumpMap: bt, bumpScale: 2.5, envMapIntensity: 0.9 }));
+    const hn = new THREE.Vector3(0, 0.4, -0.92).normalize();
+    hub.position.set(0.389, 1.045, 0.516).addScaledVector(hn, 0.006); hub.lookAt(hub.position.clone().add(hn)); model.add(hub); X.hubBadge = hub;
+  }
+
+  // front door on a real hinge + logo puddle light
+  const door = get('DoorFR');
+  if (door) {
+    model.updateMatrixWorld(true);
+    X.pivot = new THREE.Group(); X.pivot.position.set(0.9, 0, 0.98); model.add(X.pivot); X.pivot.updateMatrixWorld(true);
+    const strip = door.getObjectByName('Amb_FR'); if (strip) model.attach(strip);   // the cabin light strip runs along both doors, so it stays with the body
+    X.pivot.attach(door); door.userData.base = door.position.clone();
+  }
+  const logoTex = (() => {
+    const W = 2048, H = 1024;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+    // soft pool of light behind the logo
+    g.save(); g.translate(W / 2, H / 2); g.scale(1, 0.5);
+    const glow = g.createRadialGradient(0, 0, 20, 0, 0, W / 2);
+    glow.addColorStop(0, 'rgba(210,255,215,0.22)'); glow.addColorStop(0.55, 'rgba(170,255,185,0.08)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = glow; g.fillRect(-W / 2, -W / 2, W, W); g.restore();
+    const img = new Image();
+    img.onload = () => {
+      const w = 1760, h = w * img.height / img.width, x = (W - w) / 2, y = (H - h) / 2;
+      g.save(); g.shadowColor = 'rgba(150,255,170,0.85)'; g.shadowBlur = 38; g.drawImage(img, x, y, w, h); g.restore();   // halo
+      g.drawImage(img, x, y, w, h); g.drawImage(img, x, y, w, h);                                                        // crisp, bright core
+      t.needsUpdate = true;
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LOGO_SVG);
+    return t;
+  })();
+  X.puddle = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.8), new THREE.MeshBasicMaterial({ map: logoTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  X.puddle.rotation.set(-Math.PI / 2, 0, 0.72); X.puddle.position.set(1.55, 0.012, 0.5); X.puddle.renderOrder = 2; scene.add(X.puddle);
+  X.beam = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.34, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xbff5c2, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  X.beam.position.set(1.5, 0.17, 0.66); scene.add(X.beam);
+  X.puddleTag = new THREE.Object3D(); X.puddleTag.position.set(1.0, 0.5, 1.0); scene.add(X.puddleTag);   // caption points at the door's lower edge, not over the logo
+  X.puddleLight = new THREE.PointLight(0xd8ffd9, 0, 1.3, 2); X.puddleLight.position.set(2.0, 0.06, 0.66); scene.add(X.puddleLight);
+
+  // mud guards behind each wheel
+  X.guards = [[-1, 1.1], [1, 1.1], [-1, -1.8], [1, -1.8]].map(([sx, z]) => {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(slab(0.24, 0.24, 0.014, 0.03), rubber));
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.018, 0.004), new THREE.MeshStandardMaterial({ color: 0x45d94a, emissive: 0x45d94a, emissiveIntensity: 0.6 }));
+    strip.position.set(0, -0.07, 0.009); g.add(strip);
+    g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    g.position.set(sx * 0.83, 0.2, z); g.userData.base = g.position.clone(); g.userData.side = sx; model.add(g); return g;
+  });
+
+  // 360 camera pods (grille, tailgate, under both mirrors)
+  const podBody = new THREE.MeshStandardMaterial({ color: 0x0c0d0f, roughness: 0.55, metalness: 0.1, envMapIntensity: 0.5 });
+  const lensMat = new THREE.MeshStandardMaterial({ color: 0x0b1622, roughness: 0.28, metalness: 0.4, envMapIntensity: 0.5 });
+  const pod = (pos, dir) => {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.05, 0.05), podBody));
+    const lens = new THREE.Mesh(new THREE.SphereGeometry(0.018, 20, 12), lensMat); lens.position.z = 0.026; g.add(lens);
+    g.position.set(...pos); g.lookAt(g.position.clone().add(new THREE.Vector3(...dir)));
+    g.userData.base = g.position.clone(); g.userData.dir = new THREE.Vector3(...dir).normalize(); model.add(g); return g;
+  };
+  X.pods = [pod([0, 0.52, 2.37], [0, -0.3, 1]), pod([0, 0.92, -2.37], [0, -0.3, -1]), pod([1.0, 1.1, 0.71], [1, -1, 0]), pod([-1.0, 1.1, 0.71], [-1, -1, 0])];
+  // coverage the cameras see, drawn on the floor
+  X.cover = new THREE.Mesh(new THREE.PlaneGeometry(10, 12), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uT: { value: 0 }, uA: { value: 0 } },
+    vertexShader: 'varying vec2 vP; void main(){ vec4 w = modelMatrix * vec4(position,1.); vP = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `uniform float uT, uA; varying vec2 vP;
+      float sdr(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q,0.)) + min(max(q.x,q.y),0.) - r; }
+      void main(){
+        float d = sdr(vP, vec2(1.02, 2.42), 0.45);
+        if (d < 0.) discard;
+        float fade = smoothstep(2.3, 0.0, d);
+        vec2 gp = abs(fract(vP * 4.) - .5);
+        float grid = smoothstep(0.47, 0.5, max(gp.x, gp.y)) * 0.45;
+        float a = atan(vP.x, vP.y) / 6.28318 + .5;
+        float sweep = pow(fract(a - uT * 0.22), 6.);
+        float edge = smoothstep(0.04, 0.0, abs(d - 0.06));
+        float k = (fade * (0.18 + grid + sweep * 0.9) + edge * 0.9) * uA;
+        gl_FragColor = vec4(vec3(0.27, 0.85, 0.29) * k, 1.);
+      }` }));
+  X.cover.rotation.x = -Math.PI / 2; X.cover.position.y = 0.01; X.cover.renderOrder = 1; scene.add(X.cover);
+
+  // dash cam behind the mirror, and the centre screen's glass protector
+  X.dash = new THREE.Group();
+  X.dash.add(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.055, 0.045), podBody));
+  { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.02, 24), lensMat); l.rotation.x = Math.PI / 2; l.position.set(0.02, 0, 0.03); X.dash.add(l); }
+  X.dash.position.set(0.07, 1.4, 0.53); X.dash.userData.base = X.dash.position.clone(); model.add(X.dash);
+  X.sheet = new THREE.Group();
+  // centre screen measured on the model: centre (0.011, 1.03, 0.702), 0.336 x 0.216, facing (0, 0.28, -0.96)
+  const sg = new THREE.BoxGeometry(0.345, 0.222, 0.003);
+  X.sheetMat = new THREE.MeshStandardMaterial({ color: 0xdff0ff, roughness: 0.03, metalness: 0.1, transparent: true, opacity: 0.22, envMapIntensity: 2.4, depthWrite: false });
+  X.edgeMat = new THREE.LineBasicMaterial({ color: 0xeafff0, transparent: true, opacity: 0.9 });
+  X.sheet.add(new THREE.Mesh(sg, X.sheetMat), new THREE.LineSegments(new THREE.EdgesGeometry(sg), X.edgeMat));
+  X.sheetN = new THREE.Vector3(0, 0.28, -0.96).normalize();
+  X.sheet.position.set(0.011, 1.03, 0.702).addScaledVector(X.sheetN, 0.004); X.sheet.rotation.x = 0.284;
+  X.sheet.userData.base = X.sheet.position.clone(); model.add(X.sheet);
+
+  // EV charger post beside the car, cable into the charge port (right rear wing)
+  X.charger = new THREE.Group();
+  const shell = new THREE.MeshStandardMaterial({ color: 0xe3e5e7, roughness: 0.35, metalness: 0.05 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x1a1c1f, roughness: 0.6 });
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 0.1), dark); post.position.y = 0.45;
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.44, 0.13), shell); head.position.y = 1.08;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.008, 12, 48), new THREE.MeshStandardMaterial({ color: 0x45d94a, emissive: 0x45d94a, emissiveIntensity: 2.2 }));
+  ring.position.set(-0.066, 1.12, 0); ring.rotation.y = Math.PI / 2;
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.03, 0.26), dark); base.position.y = 0.015;
+  X.charger.add(post, head, ring, base);
+  const cable = new THREE.CatmullRomCurve3([[1.85, 0.95, -1.5], [1.75, 0.5, -1.5], [1.55, 0.04, -1.55], [1.2, 0.05, -1.7], [1.06, 0.5, -1.74], [0.99, 0.92, -1.75]].map(q => new THREE.Vector3(q[0] - 1.95, q[1], q[2] + 1.55)));
+  X.charger.add(new THREE.Mesh(new THREE.TubeGeometry(cable, 64, 0.013, 8), dark));
+  const plug = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.09, 20), dark); plug.rotation.z = Math.PI / 2; plug.position.set(0.99 - 1.95 + 0.04, 0.92, -1.75 + 1.55); X.charger.add(plug);
+  X.charger.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  X.charger.position.set(1.95, 0, -1.55); X.charger.userData.base = X.charger.position.clone(); model.add(X.charger);
+  X.chargerHead = head;
+  return X;
+}
+
+// ---------------- load the SUV ----------------
+let P = null;
+window.__ev = { THREE, scene, car, state, camera, key, bloom, parts: () => P };
+const onModel = gltf => { try { setup(gltf); } catch (err) { console.error(err); document.getElementById('loadTxt').textContent = 'Error: ' + err.message; } };
+const onFail = err => { console.error(err); document.getElementById('loadTxt').textContent = 'The 3D car could not load. Refresh the page to try again.'; };
+if (location.protocol === 'file:') {
+  // Opened by double-clicking index.html: browsers block reading the .glb from disk, so use the script copy.
+  const s = document.createElement('script'); s.src = 'assets/car-model.js';
+  s.onload = () => {
+    const bin = atob(window.CAR_GLB_BASE64), buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    delete window.CAR_GLB_BASE64; document.getElementById('loadBar').style.width = '100%';
+    makeLoader().parse(buf.buffer, '', onModel, onFail);
+  };
+  s.onerror = onFail; document.head.appendChild(s);
+} else {
+  makeLoader().load(MODEL_URL, onModel, e => {
+    if (e.total) document.getElementById('loadBar').style.width = (e.loaded / e.total * 100) + '%';
+  }, onFail);
+}
+
+function setup(gltf) {
+  const model = gltf.scene; car.add(model);
+  const get = n => model.getObjectByName(n);
+  const base = o => { if (o) { o.userData.base = o.position.clone(); o.userData.rot = o.rotation.clone(); } return o; };
+
+  const mats = {};
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    const m = o.material; mats[m.name] = m;
+    if (m.name === 'Glass') { m.transparent = true; m.opacity = 0.88; m.depthWrite = false; m.envMapIntensity = 0.8; }
+    for (const t of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) if (m[t]) m[t].anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if (m.name !== 'Glass' && m.name !== 'Paint') m.envMapIntensity = 0.75;
+    
+  });
+  model.traverse(o => { if (o.isMesh && o.material.name === 'Glass') o.castShadow = false; });
+
+  const wheels = ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'].map(n => base(get(n)));
+  const ringMat = new THREE.MeshStandardMaterial({ color: 0x45d94a, emissive: 0x45d94a, emissiveIntensity: 0 });
+  const rings = wheels.map(w => {
+    const side = Math.sign(w.position.x);
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.236, 0.008, 12, 120), ringMat);
+    r.position.x = side * 0.12; r.rotation.y = Math.PI / 2; w.add(r); w.userData.side = side;
+    return r;
+  });
+
+  P = {
+    head: ['Headlight_L', 'Headlight_R', 'LED_Bar'].map(n => base(get(n))),
+    hood: base(get('Hood')),
+    wheels, rings, ringMat,
+    lift: ['Roof', 'Glass', 'RoofRails'].map(n => base(get(n))).filter(Boolean),
+    doors: ['DoorFL', 'DoorFR', 'DoorRL', 'DoorRR'].map(n => { const d = base(get(n)); if (d) d.userData.side = Math.sign(d.position.x); return d; }),
+    battery: base(get('BatteryPack')), plate: base(get('UnderArmour')),
+    amb: mats['Ambient'], led: mats['LED'], tail: mats['Taillight'],
+  };
+  if (mats['Paint']) {
+    if (!mats['Paint'].isMeshPhysicalMaterial) {          // the file's paint is a plain standard material: no clear coat possible
+      const o = mats['Paint'], n = new THREE.MeshPhysicalMaterial({ name: 'Paint', side: o.side, map: o.map, aoMap: o.aoMap });
+      model.traverse(m => { if (m.isMesh && m.material === o) m.material = n; });
+      mats['Paint'] = n; o.dispose();
+    }
+    const p = mats['Paint'];
+    p.color.set(0x0e5532); p.metalness = 0.4; p.roughness = 0.34; p.envMap = STRIP_ENV; P.paint = p;           // metallic base: soft, wide sheen
+    p.clearcoat = 0.8; p.clearcoatRoughness = 0.24;                           // glossy lacquer, soft highlights: the key light never blooms into a white spot
+        p.envMapIntensity = 0; p.needsUpdate = true;
+  }
+  if (mats['moshahei']) { mats['moshahei'].color.set(0x101113); mats['moshahei'].envMapIntensity = 0.25; mats['moshahei'].roughness = 0.75; }   // arch liners / matte trim stay black
+  if (mats['luntai']) mats['luntai'].envMapIntensity = 0.3;
+  // seat leather: soft off-white, matte, lit by the sky instead of blown out
+  if (mats['qinfu']) { const q = mats['qinfu']; q.color.set(0xcfccc4); q.roughness = 0.62; q.metalness = 0; q.envMapIntensity = 0.55; }
+  if (mats['nappa']) { mats['nappa'].envMapIntensity = 0.5; }
+  if (mats['neishi']) { mats['neishi'].envMapIntensity = 0.55; }
+  if (mats['glow']) { mats['glow'].emissive.set(0x000000); }
+  // realism pass on the model's own materials
+  const set = (n, f) => { if (mats[n]) f(mats[n]); };
+  set('Glass', m => { m.color.set(0x0a0e12); m.roughness = 0.17;   /* a touch softer: the key light no longer flashes a white dot on the glass */ m.metalness = 0; m.opacity = 0.78; m.envMapIntensity = 1.1; });
+  P.glass = mats['Glass'];
+  set('luntai', m => { m.color.set(0x141414); m.roughness = 0.88; m.metalness = 0; });                 // tyre rubber
+  set('lungujinshu', m => { m.metalness = 1; m.roughness = 0.22; m.envMapIntensity = 1.1; });          // machined rim face
+  set('lunguhei', m => { m.color.set(0x1b1d20); m.metalness = 0.6; m.roughness = 0.35; });             // dark rim pockets
+  set('metal', m => { m.metalness = 1; m.roughness = 0.34; m.envMapIntensity = 0.9; });                // satin trim: no pin-point flashes from the key light
+  set('gaolianghei', m => { m.color.set(0x050506); m.roughness = 0.34; m.metalness = 0; m.envMapIntensity = 0.7; }); // piano black
+  set('glass_deng', m => { m.transparent = true; m.opacity = 0.35; m.roughness = 0.12; m.envMapIntensity = 1.4; });
+  set('nappa', m => { m.roughness = 0.6; }); set('neishi', m => { m.roughness = 0.75; });
+  // baked ambient occlusion lives in vertex colours: use it on trim, wheels and cabin, not on paint, glass or lights
+  model.traverse(o => { if (o.isMesh && o.geometry.attributes.color) o.material.vertexColors = !['Paint', 'Glass', 'LED', 'Taillight', 'Ambient', 'qinfu', 'glass_deng', 'lungujinshu', 'lunguhei', 'lunguluosi', 'kaqian', 'kaqian2'].includes(o.material.name); });
+  for (const n of ['kaqian', 'kaqian2']) if (mats[n]) { mats[n].color.set(0x2a2e33); mats[n].metalness = 0.5; mats[n].roughness = 0.4; }
+  if (mats['Steel']) { mats['Steel'].color.set(0x4a5057); mats['Steel'].roughness = 0.5; mats['Steel'].envMapIntensity = 0.35; }
+  P.ledBase = P.led ? P.led.emissiveIntensity : 8;
+  const rimPts = rings.slice(0, 4).map(r => { const a = new THREE.Object3D(); a.position.set(0, 0.236, 0); r.add(a); return a; });   // top of each LED ring
+  P.X = makeExtras(model, get);
+  // boot cutaway: the tailgate is part of Body, so two world clip planes (intersection) remove only
+  // the part behind the boot (z < -2.06) and above the bumper; the top plane sweeps down to open it
+  // the source model has a stray duplicate leather piece on the rear-left seat that z-fights the real cushion
+  get('Body')?.traverse(o => { if (o.name === 'Body_11' && o.material && o.material.name === 'nappa') o.visible = false; });
+  P.cutY = new THREE.Plane(new THREE.Vector3(0, -1, 0), 9);
+  P.cutZ = new THREE.Plane(new THREE.Vector3(0, 0, 1), 2.06);
+  const cutMats = new Set();
+  get('Body')?.traverse(o => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => cutMats.add(m)); });
+  if (P.X.rearBadge) { const rm = P.X.rearBadge.material; rm.clippingPlanes = [P.cutY, P.cutZ]; rm.clipIntersection = true; rm.needsUpdate = true; }
+  cutMats.forEach(m => { m.clippingPlanes = [P.cutY, P.cutZ]; m.clipIntersection = true; m.clipShadows = true; if (m.name === 'Paint' || m.name === 'Glass') m.side = THREE.DoubleSide; m.needsUpdate = true; });
+  { const d = get('Amb_Dash'); if (d) { d.position.y -= 0.12; d.position.z -= 0.01; d.userData.base = d.position.clone(); } }
+  const X = P.X, A = {
+    head: ['Headlight_L', 'Headlight_R'].map(get), ring: rimPts, amb: [get('Amb_Dash')], plate: [get('UnderArmour')],
+    matF: X.matF, matR: X.matR, matB: [X.matB], puddle: [X.puddleTag], guard: X.guards, pod: X.pods,
+    dash: [X.dash], sheet: [X.sheet], charger: [X.chargerHead],
+  };
+  for (const t of tagDefs) t.objs = (A[t.key] || []).filter(Boolean);
+  const hidden = []; scene.traverse(o => { if (!o.visible) { o.visible = true; hidden.push(o); } });
+  renderer.compile(scene, camera);          // build every shader now (hidden accessories too), not on the first scroll
+  hidden.forEach(o => o.visible = false);
+  const texs = new Set(); scene.traverse(o => { if (o.isMesh) for (const k in o.material) { const t = o.material[k]; if (t && t.isTexture) texs.add(t); } });
+  texs.forEach(t => renderer.initTexture(t));   // upload every texture to the GPU now, so wheels/cabin don't stutter when they first appear
+  // warm-up: draw each scene once behind the loading screen, so the first real scroll never hitches
+  const keep = state.s;
+  for (const k of [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) { state.s = s1 = smoothS = k; frame(); }
+  state.s = s1 = smoothS = keep; perf.n = -60; perf.sum = 0; for (const t of tagDefs) t.sx = t.sy = undefined;
+  document.getElementById('loading').remove();
+}
+
+// ---------------- scroll (GSAP ScrollTrigger) ----------------
+if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {   // inertial wheel scrolling
+  const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.85, touchMultiplier: 1.1 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(time => lenis.raf(time * 1000)); gsap.ticker.lagSmoothing(0);
+  window.__lenis = lenis;
+}
+gsap.to(state, { s: STAGES, ease: 'none',
+  scrollTrigger: { trigger: '#story', start: 'top top', end: () => '+=' + innerHeight * 14, pin: true, scrub: 0.6 } });
+const say = document.getElementById('say');
+say.innerHTML = say.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+gsap.to('#say .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+const hdr = document.getElementById('hdr');
+ScrollTrigger.create({ trigger: '#products', start: 'top 60px', endTrigger: '#contact', end: 'bottom 60px', toggleClass: { targets: hdr, className: 'light' } });
+
+const panels = [...document.querySelectorAll('.panel')];
+const rail = document.getElementById('rail');
+for (let i = 1; i <= STAGES; i++) rail.appendChild(document.createElement('i'));
+// nav: smooth anchor scroll, current-section highlight, phone menu
+{
+  const links = [...document.querySelectorAll('header .pill a, header .sheet a')], burger = document.getElementById('burger'), menu = document.getElementById('sheet');
+  const setMenu = o => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  document.querySelectorAll('header a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const h = a.getAttribute('href'), t = document.querySelector(h); if (!t) return;
+    e.preventDefault(); setMenu(false);
+    if (window.__lenis) window.__lenis.scrollTo(h === '#story' ? 0 : t, { duration: 1.4, offset: h === '#story' ? 0 : -96 });
+    else t.scrollIntoView({ behavior: 'smooth' });
+  }));
+  ['products', 'repair', 'about', 'team', 'contact'].forEach(id => ScrollTrigger.create({ trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
+    onToggle: self => { if (self.isActive) links.forEach(l => l.classList.toggle('cur', l.getAttribute('href') === '#' + id)); } }));
+  const modeBtn = document.getElementById('mode');
+  const syncMode = () => modeBtn.setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  syncMode();
+  modeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    syncMode();
+  });
+  document.getElementById('quote').addEventListener('submit', e => {
+    e.preventDefault(); const form = e.target;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const f = new FormData(form), name = `${f.get('first')} ${f.get('last')}`.trim(), car = (f.get('car') || '').trim();
+    const body = `Hello Nepal EV Hub,\n\n${f.get('msg')}\n\nName: ${name}\nEmail: ${f.get('email')}\nPhone: ${f.get('cc')} ${f.get('phone')}\nCar: ${car || '-'}`;
+    location.href = 'mailto:nepalrvhub4@gmail.com?subject=' + encodeURIComponent('Enquiry from ' + name + (car ? ' (' + car + ')' : '')) + '&body=' + encodeURIComponent(body);
+    const q = document.getElementById('qnote'); q.classList.add('sent'); q.textContent = 'Your email app should open with the message. If it does not, email nepalrvhub4@gmail.com or call 981-3136342.';
+  });
+
+  ScrollTrigger.create({ trigger: '#story', start: 'top top', end: 'bottom 55%', onToggle: self => { if (self.isActive) links.forEach(l => l.classList.remove('cur')); } });
+}
+const navL = document.getElementById('navL'), navR = document.getElementById('navR'), hint = document.getElementById('hint');
+
+let vw = 1, vh = 1, textEdge = 8;
+function resize() {
+  vw = canvas.clientWidth; vh = canvas.clientHeight;
+  renderer.setSize(vw, vh, false); composer.setSize(vw, vh); bloom.setSize(vw, vh);
+  camera.aspect = vw / vh; camera.updateProjectionMatrix();
+  for (const t of tagDefs) t.w = 0;   // re-measure caption boxes
+  textEdge = vw > 760 ? Math.max(...panels.map(p => p.offsetLeft + p.offsetWidth)) + 16 : 8;   // captions stay clear of the story text
+}
+addEventListener('resize', resize);
+
+// ---------------- frame ----------------
+const brandImg = document.querySelector('header .brand img');
+const BG_NIGHT = new THREE.Color(0x050607), BG_DAY = new THREE.Color(0x23272d);
+const v = new THREE.Vector3(), tgt = new THREE.Vector3(), clock = new THREE.Clock();
+const FORCE = new URLSearchParams(location.search).get('stage');   // testing: ?stage=6 jumps straight to a scene
+let smoothS = 0, s1 = 0; const perf = { n: -60, sum: 0, good: 0 };   // skip warm-up frames
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  if (FORCE !== null) state.s = s1 = smoothS = +FORCE;
+  const kf = 1 - Math.exp(-dt * 8.5);                        // two followers in a row: speed ramps in and out, never snaps
+  s1 += (state.s - s1) * kf; smoothS += (s1 - smoothS) * kf;
+  if (Math.abs(state.s - smoothS) < 1e-4) s1 = smoothS = state.s;
+  const S = smoothS;
+  const dim = soft(S, 7.35, 7.95) * (1 - soft(S, 8.25, 8.8));          // studio goes dark so the door light reads
+  const fin = soft(S, 11.6, 12.9);                                      // repair scene: the studio dims again like the opening, headlights wake up
+  const lit = ramp(S, 0.12, 0.85) * (1 - 0.7 * dim) * (1 - 0.6 * fin);   // studio lights come up as you leave the intro
+
+  key.intensity = 1.7 * lit; rimL.intensity = 0.35 * lit; fill.intensity = 0.55 * lit;
+  scene.environmentIntensity = 1.0 * lit;
+  if (P && P.paint) P.paint.envMapIntensity = 1.15 * lit;   // own env map ignores environmentIntensity, so dim it with the studio
+  const hv = soft(S, 4.45, 5.15) * (1 - soft(S, 7.15, 7.6));               // Himalayas outside the glass while we are in the cabin
+  himal.material.opacity = hv; himal.visible = hv > 0.002;
+  if (P && P.glass) { P.glass.opacity = lerp(0.78, 0.32, hv); P.glass.envMapIntensity = lerp(1.1, 0.6, hv); }   // clearer glass from inside
+  scene.background.lerpColors(BG_NIGHT, BG_DAY, lit).lerp(SKY_TOP, hv); scene.fog.color.copy(scene.background).lerp(SKY_LOW, hv);
+  beam.intensity = 5 * (1 - lit);
+  const litI = ramp(S, 0.12, 0.85) * (1 - 0.55 * fin);   // bloom follows the intro only, so dimming the studio never makes glints glow
+  bloom.strength = lerp(0.42, 0.2, litI); bloom.threshold = lerp(0.95, 4.5, litI);   /* only real lights glow, not sun glints on glass */ bloom.radius = lerp(0.15, 0.2, lit);
+
+  if (P) {
+    const X = P.X, w = (a, b, c, d) => soft(S, a, b) * (1 - soft(S, c, d));
+    // each part eases out in its own scene; everything goes home before the door scene; all out again for the overview;
+    // then they go back one after another (cameras, mats, armour, cabin, wheels, headlights)
+    // overview at 11, then everything goes home quickly and in order (cameras, mats, armour, cabin, wheels, headlights)
+    // while the camera is still on the overview, so the swing to the last shot always shows a finished car
+    const home = 1 - soft(S, 7.3, 7.85), ov = soft(S, 10.1, 11.0);
+    const back = (a, b) => 1 - soft(S, a, b);
+    const eHead = Math.max(soft(S, 1.1, 2.0) * home, ov) * back(11.25, 11.5);
+    const eRim = Math.max(soft(S, 2.1, 3.0) * home, ov) * back(11.2, 11.46);
+    const eCab = Math.max(soft(S, 3.1, 4.0) * (1 - soft(S, 6.2, 6.85)), ov) * back(11.15, 11.42);
+    const matLift = soft(S, 10.2, 11.0) * back(11.05, 11.3);
+    const eSheet = soft(S, 6.3, 7.0), sheetIn = soft(S, 5.9, 6.35);                         // protector glides onto the screen
+    const eDoor = w(7.15, 7.75, 8.35, 8.85), eGlow = w(7.8, 8.15, 8.3, 8.75);
+    const eArm = Math.max(w(8.1, 9.0, 9.25, 9.8), ov * 0.8) * back(11.1, 11.38);
+    const eTech = soft(S, 9.1, 10.0) * back(11.05, 11.3);
+    P.head.forEach(o => o && o.position.copy(o.userData.base).add(v.set(0, eHead * 0.12, eHead * 0.42)));
+    if (P.hood) { P.hood.position.copy(P.hood.userData.base).add(v.set(0, eHead * 0.28, eHead * 0.06)); P.hood.rotation.x = P.hood.userData.rot.x - eHead * 0.12; }
+    P.wheels.forEach(w => w.position.copy(w.userData.base).add(v.set(w.userData.side * eRim * 0.42, 0, 0)));
+    P.ringMat.emissiveIntensity = 0.3 + 2.2 * Math.max(eRim, soft(S, 9.6, 10) * 0.7, dim * 0.6);
+    const roofUp = 0.8 + 1.0 * w(4.3, 5.1, 6.3, 6.85);                      // roof goes well clear while the camera looks down at the mats
+    P.lift.forEach(o => o.position.copy(o.userData.base).add(v.set(0, eCab * roofUp, 0)));
+    const eGate = soft(S, 4.3, 4.95) * (1 - soft(S, 6.15, 6.6));            // tailgate cut open for the boot scene
+    P.cutY.constant = eGate > 0.001 ? lerp(1.75, 0.86, eGate) : 9;
+    P.doors.forEach(d => d && d.position.copy(d.userData.base).add(v.set(d.userData.side * eCab * 0.42, eCab * 0.06, 0)));
+    if (P.amb) { P.amb.emissive.setHSL((t * 0.05) % 1, 1, 0.5); P.amb.color.setHSL((t * 0.05) % 1, 1, 0.5); P.amb.emissiveIntensity = (0.6 + 2.4 * eCab) * (1 - 0.7 * w(5.35, 5.95, 7.25, 7.75)); }   // softer when the camera is in the cabin
+    // mats
+    const eBoot = soft(S, 4.35, 5.0), eCabMat = soft(S, 5.3, 6.0);
+    X.mats.forEach((m, n) => { const e = n === 3 ? eBoot : clamp01(eCabMat * 1.25 - (2 - n) * 0.05); m.position.copy(m.userData.base).addScaledVector(m.userData.off, 1 - e); m.position.y += matLift * 0.4; m.visible = e > 0.002; });
+    // door + logo light
+    if (X.pivot) X.pivot.rotation.y = -0.95 * eDoor;
+    X.puddle.material.opacity = eGlow; X.beam.material.opacity = eGlow * 0.035; X.puddleLight.intensity = eGlow * 0.35;
+    X.puddle.visible = X.beam.visible = eGlow > 0.002;
+    // armour + mud guards
+    car.position.y = eArm * lerp(0.75, 0.55, ov);
+    // lift the car so the plate stays above the floor; its shadow softens and spreads as it rises, never pops
+    contact.material.opacity = lit * lerp(0.9, 0.38, eArm); contact.scale.setScalar(1 + eArm * 0.35);
+    P.battery.position.copy(P.battery.userData.base).add(v.set(0, -eArm * 0.22, 0));
+    P.plate.position.copy(P.plate.userData.base).add(v.set(0, -eArm * 0.45, 0));
+    X.guards.forEach(g => g.position.copy(g.userData.base).add(v.set(g.userData.side * eArm * 0.2, -eArm * 0.04, 0)));
+    greenKick.intensity = 1.5 * eArm;
+    tint.material.opacity = lerp(0.95, 0.98, eArm); shadowCatcher.material.opacity = 0.5 * (1 - eArm);
+    // cameras, dash cam, screen glass, charger
+    X.pods.forEach(p => { p.position.copy(p.userData.base).addScaledVector(p.userData.dir, eTech * 0.2); p.scale.setScalar(1 + eTech * 1.1); });
+    X.cover.material.uniforms.uA.value = eTech * (1 - soft(S, 10.15, 10.7)); X.cover.material.uniforms.uT.value = t; X.cover.visible = X.cover.material.uniforms.uA.value > 0.002;
+    X.sheet.visible = sheetIn > 0.002;
+    X.sheet.position.copy(X.sheet.userData.base).addScaledVector(X.sheetN, (1 - eSheet) * 0.2).add(v.set(-(1 - eSheet) * 0.04, (1 - eSheet) * 0.03, 0));
+    X.sheet.rotation.set(0.284 + (1 - eSheet) * 0.12, 0, (1 - eSheet) * 0.1);
+    X.sheetMat.opacity = 0.22 * sheetIn; X.edgeMat.opacity = sheetIn * lerp(0.9, 0.18, soft(S, 6.9, 7.3));
+    X.charger.position.y = -1.45 * (1 - eTech); X.charger.visible = eTech > 0.002;
+    if (P.led) P.led.emissiveIntensity = P.ledBase * lerp(1.2, 0.45, lit) * (1 + fin * 0.3 * Math.sin(t * 1.8));   // light bar breathes in the repair scene
+  }
+
+  // camera
+  const u = Math.min(STAGES, S - 0.7 * Math.sin(2 * Math.PI * S) / (2 * Math.PI));   // slows near each stage, never stops dead
+  const [cr_, caz, cel, tx, ty, tz] = camAt(u);
+  const inside = soft(S, 4.35, 4.95) * (1 - soft(S, 7.25, 7.75));          // camera is inside the cabin
+  const k0 = camera.aspect < 0.8 ? 2.1 : camera.aspect < 1.25 ? 1.3 : 1, k = lerp(k0, 1, inside);
+  const fov = lerp(32, camera.aspect < 0.8 ? 78 : camera.aspect < 1.25 ? 64 : 56, inside);
+  if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  scene.fog.near = 12 * k; scene.fog.far = 34 * k;
+  const el = Math.min(1.45, Math.max(0.02, cel)), rr = cr_ * k;
+  tgt.set(tx, ty, tz);
+  const sway = fin * (Math.sin(t * 0.35) * 0.1 + (1 - soft(S, 11.85, 12.0)) * 0.0);   // slow idle drift around the car
+  camera.position.set(tx + rr * Math.cos(el) * Math.sin(caz + sway), ty + rr * Math.sin(el), tz + rr * Math.cos(el) * Math.cos(caz + sway));
+  if (camera.aspect < 0.8) { camera.position.y -= 0.3 * lit * (1 - inside); tgt.y -= 0.35 * lit * (1 - inside); }
+  camera.lookAt(tgt);
+  // push the car right of the text on wide screens (not during the centred intro)
+  if (vw / vh > 1.25) camera.setViewOffset(vw, vh, -vw * 0.16 * ramp(S, 0.4, 1.0) * (1 - 0.45 * soft(S, 12.3, 13.0)), 0, vw, vh); else camera.clearViewOffset();
+
+  // copy, header, rail
+  panels.forEach(p => {
+    const at = +p.dataset.at, o = clamp01(1 - (Math.abs(S - at) - 0.18) / 0.28);
+    p.style.opacity = o; p.classList.toggle('on', o > 0.5); p.style.translate = `0 ${(S - at) * -36}px`;
+  });
+  const after = S > 0.6;
+  brandImg.style.transform = `translateY(${10 * (1 - ramp(S, 0, 0.5))}px) scale(${1 + 0.75 * (1 - ramp(S, 0, 0.5))})`;
+  navL.classList.toggle('on', after); navR.classList.toggle('on', after); hdr.classList.toggle('solid', S >= STAGES - 0.05 || scrollY > innerHeight * 14);
+  rail.classList.toggle('on', after);
+  [...rail.children].forEach((el, n) => el.classList.toggle('on', Math.round(S) === n + 1));
+  hint.style.opacity = 1 - ramp(S, 0, 0.2);
+
+  // labels
+  tagsEl.classList.toggle('all', Math.abs(S - 11) < 0.5);
+  const vis = [];
+  for (const tg of tagDefs) {
+    if (!tg.objs || !tg.objs.length) continue;
+    const show = Math.max(tg.quick ? clamp01(1 - (Math.abs(S - tg.stage) - 0.1) / 0.14) : clamp01(1 - (Math.abs(S - tg.stage) - 0.2) / 0.25), tg.all ? clamp01(1 - (S - 11.02) / 0.12) * clamp01(1 - (10.8 - S) / 0.2) : 0);
+    let best = null, bd = 1e9;                       // the copy of the part nearest the camera (e.g. the wheel you can see)
+    for (const o of tg.objs) { o.getWorldPosition(tgt); const d = tgt.distanceToSquared(camera.position); if (d < bd) { bd = d; best = o; } }
+    best.getWorldPosition(v); v.project(camera);
+    const x = (v.x * .5 + .5) * vw, y = (-v.y * .5 + .5) * vh;
+    tg.sx = tg.sx === undefined ? x : lerp(tg.sx, x, 0.5); tg.sy = tg.sy === undefined ? y : lerp(tg.sy, y, 0.5);
+    const op = v.z < 1 ? show : 0;
+    tg.el.style.opacity = op;
+    tg.el.style.transform = `translate3d(${tg.sx.toFixed(1)}px,${tg.sy.toFixed(1)}px,0)`;
+    if (op > 0.01) vis.push(tg);
+  }
+  // place caption boxes beside their dots, nudging them so no two boxes overlap (lowest dot gets placed first)
+  vis.sort((a, b) => b.sy - a.sy);
+  const placed = [], gap = vw < 760 ? 16 : 28, top = 92;
+  for (const tg of vis) {
+    if (!tg.w) { tg.w = tg.box.offsetWidth; tg.h = tg.box.offsetHeight; }
+    if (!tg.w) continue;
+    const goLeft = tg.left ? tg.sx > vw * 0.3 : tg.sx > vw * 0.7;
+    let bx = goLeft ? -gap - tg.w : gap;
+    if (tg.sx + bx < textEdge) bx = gap; else if (tg.sx + bx + tg.w > vw - 8) bx = -gap - tg.w;
+    if (tg.sx + bx + tg.w > vw - 8) bx = vw - 8 - tg.w - tg.sx;          // never off the right edge
+    if (tg.sx + bx < Math.min(textEdge, 8)) bx = Math.min(textEdge, 8) - tg.sx;
+    const ax = tg.sx + bx; let ay = tg.sy - gap - tg.h;
+    const hit = y => placed.find(r => ax < r.x + r.w + 6 && ax + tg.w + 6 > r.x && y < r.y + r.h + 6 && y + tg.h + 6 > r.y);
+    for (let k = 0, h; k < 6 && (h = hit(ay)); k++) ay = h.y - tg.h - 8;
+    if (ay < top) { ay = tg.sy + gap; for (let k = 0, h; k < 6 && (h = hit(ay)); k++) ay = h.y + h.h + 8; }
+    placed.push({ x: ax, y: ay, w: tg.w, h: tg.h });
+    const by = ay - tg.sy;
+    tg.box.style.transform = `translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`;
+    const ex = bx < 0 ? bx + tg.w : bx, ey = by > 0 ? by : by + tg.h;      // stem runs to the box's nearest corner
+    tg.stem.style.width = Math.hypot(ex, ey).toFixed(1) + 'px'; tg.stem.style.transform = `rotate(${Math.atan2(ey, ex).toFixed(3)}rad)`;
+  }
+
+  finish.uniforms.uTime.value = t % 10; finish.uniforms.uAmt.value = lit;
+  composer.render();
+  // adaptive quality: if frames run slow, render fewer pixels (keeps scrolling smooth)
+  perf.n++; if (perf.n > 0) perf.sum += dt;
+  if (perf.n === 90) {
+    const avg = perf.sum / perf.n; perf.n = 0; perf.sum = 0;
+    let np = PR;
+    perf.good = avg < 1 / 57 ? perf.good + 1 : 0;
+    if (avg > 1 / 42 && PR > 0.9) np = Math.max(0.85, PR - 0.15);
+    else if (perf.good >= 3 && PR < PR_MAX) { np = Math.min(PR_MAX, PR + 0.1); perf.good = 0; }   // only sharpen after a long steady run: fewer visible switches   // a short hiccup elsewhere on the machine doesn't leave the car blurry
+    if (np !== PR) { PR = np; renderer.setPixelRatio(PR); composer.setPixelRatio(PR); resize(); }
+  }
+}
+function loop() { frame(); requestAnimationFrame(loop); }
+resize(); loop();
+</script>
+</body>
+</html>
