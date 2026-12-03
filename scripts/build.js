@@ -4,7 +4,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const out = path.join(root, 'dist');
-const files = ['index.html', 'assets'];
+const files = ['index.html', 'favicon.ico', 'assets'];
 const skip = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini', 'README.md']);
 
 fs.rmSync(out, { recursive: true, force: true });

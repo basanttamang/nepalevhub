@@ -5,7 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nepal EV Hub</title>
-<meta name="description" content="EV accessories and repair in Nepal: LED headlights, rim and ambient lights, door logo lights, mats, mud guards, battery under-armour, 360 cameras, dash cams, screen protectors and EV chargers.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#050607">
+<meta name="description" content="EV accessories in Nepal, with repairs coming soon: LED headlights, rim and ambient lights, door logo lights, mats, mud guards, battery under-armour, 360 cameras, dash cams, screen protectors and EV chargers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -13,7 +17,9 @@
   :root{ --void:#050607; --night:#0B0D10; --snow:#F2F1EC; --ink:#16191C; --green:#1F9A1F; --glow:#45D94A; --line:#D9D8D1; --surf:#E6E5DF; --mut:#5d605b; --avbg:#16191C; }
   html[data-theme=dark]{ --snow:#0B0D10; --ink:#F2F1EC; --line:#262B2F; --surf:#161A1D; --mut:#9AA09B; --avbg:#2A3035; color-scheme:dark }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--snow);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  /* no rubber-band bounce past the top/bottom (it showed a blank strip); dark behind the page like the opening scene */
+  html{background:var(--void);overscroll-behavior-y:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  body{overscroll-behavior-y:none;background:var(--snow);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
   .display{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:500;letter-spacing:-.035em;line-height:.98}
@@ -81,7 +87,10 @@
   html.lenis, html.lenis body{height:auto}
   .lenis.lenis-smooth{scroll-behavior:auto !important}
   .lenis.lenis-stopped{overflow:hidden}
-  #story{position:relative;height:100vh;height:100svh;overflow:hidden;color:#fff;background:var(--void)}
+  /* the pinned scene fills the LARGEST viewport (address bar hidden), so no strip of page shows below it when the bar slides away */
+  :root{--bar:0px}
+  @supports (height:100lvh){ :root{--bar:calc(100lvh - 100svh)} }   /* height of the phone's browser toolbar */
+  #story{position:relative;height:100vh;height:100lvh;overflow:hidden;color:#fff;background:var(--void)}
   #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
   #loading{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.55);display:grid;gap:10px;justify-items:center}
   #loading i{display:block;width:160px;height:1px;background:rgba(255,255,255,.15);overflow:hidden}
@@ -110,14 +119,34 @@
   .rail.on{opacity:1}
   .rail i{display:block;width:3px;height:26px;border-radius:3px;background:rgba(255,255,255,.2);transition:background .3s,height .3s}
   .rail i.on{background:#fff;height:40px}
+  /* upright tablets: story text becomes a card at the bottom so it never sits on the car */
+  @media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+    .panel{top:auto;bottom:calc(28px + var(--bar));left:0;right:0;margin:0 auto;width:calc(100% - 48px);max-width:620px;transform:none;padding:26px 28px;border-radius:22px;
+           background:rgba(11,13,16,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
+    .panel h2{font-size:40px}
+    .panel p{margin-top:12px;max-width:none}
+    .panel .row{margin-top:18px}
+    .hint{bottom:calc(28px + var(--bar))}
+  }
+  /* phones on their side: short screen, so smaller header and compact copy */
+  @media (orientation:landscape) and (max-height:520px){
+    header{height:64px} header .brand img{height:30px}
+    .panel{max-width:340px;top:calc(50% + 28px);padding:14px 16px;border-radius:14px;
+           background:rgba(11,13,16,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
+    #tags,.rail{display:none}   /* too little height for part labels and the progress rail */
+    .panel h2{font-size:26px} .panel p{margin-top:8px;font-size:14px;line-height:1.45} .panel small{margin-bottom:6px;font-size:12px}
+    .panel .row{margin-top:12px} .panel .btn{padding:9px 14px;font-size:13px}
+    .hint{display:none}
+    .tag .box span{display:none} .tag .box{padding:5px 9px}
+  }
   @media (max-width:760px){
-    .panel{top:auto;bottom:20px;left:16px;right:16px;transform:none;max-width:none;padding:18px;border-radius:16px;
+    .panel{top:auto;bottom:calc(20px + var(--bar));left:16px;right:16px;transform:none;max-width:none;padding:18px;border-radius:16px;
            background:rgba(11,13,16,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
     .panel p{margin-top:8px;font-size:14px;line-height:1.45}
     .panel h2{font-size:28px}
     .panel small{margin-bottom:8px;font-size:13px}
     .panel .row{margin-top:14px}
-    .hint{bottom:18px}
+    .hint{bottom:calc(18px + var(--bar))}
     .rail{display:none}
     .tag .box span{display:none}
     .tag .box{padding:5px 9px}
@@ -153,21 +182,39 @@
   }
 
   section.repair{padding:0 0 clamp(90px,14vh,150px)}
+  /* repairs are not open yet: badge + dashed "planned" steps */
+  .soon{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;margin-left:4px;border-radius:999px;background:rgba(69,217,74,.18);color:var(--glow);vertical-align:2px}
+  header.light .soon{color:var(--green);background:rgba(31,154,31,.12)}
+  .soonbadge{text-align:center;margin-bottom:20px}
+  .soonbadge span{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px dashed var(--green);color:var(--green);font-weight:700;font-size:14px}
+  .soonbadge span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);animation:soonpulse 1.8s ease-in-out infinite}
+  @keyframes soonpulse{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){ .soonbadge span::before{animation:none} }
+  .repair .step{background:transparent;border:1px dashed var(--line)}
+  .repair .step::before{background:transparent;color:var(--ink);border:1px dashed var(--mut)}
   section.about{padding:0 0 clamp(90px,14vh,150px)}
-  .about .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,88px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(56px,9vh,96px)}
-  .about h2{font-size:clamp(32px,4.2vw,56px);max-width:13ch}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--green);margin-bottom:20px}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(31,154,31,.16)}
+  .about .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,88px);align-items:end;border-top:1px solid var(--line);padding-top:clamp(56px,9vh,96px)}
+  .about h2{font-size:clamp(32px,4.2vw,56px);max-width:14ch}
   .about .story p{margin-top:20px;color:var(--mut);line-height:1.6;font-size:17px;max-width:46ch}
-  .about .est{margin-top:30px;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--surf)}
-  .about .est::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
-  .team{list-style:none;display:grid;gap:14px}
-  .member{display:flex;align-items:flex-start;gap:20px;background:var(--surf);border-radius:22px;padding:22px 26px}
+  /* key facts: same crosshair grid language as the parts list */
+  .facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .facts li{padding:clamp(20px,2.4vw,30px);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts b{display:block;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:500;letter-spacing:-.04em;font-size:clamp(40px,4.4vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+  .facts b em{font-style:normal;color:var(--green)}
+  .facts span{display:block;margin-top:10px;color:var(--mut);font-size:15px;line-height:1.45;max-width:22ch}
+  .team{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .member{display:flex;flex-direction:column;gap:22px;background:var(--surf);border-radius:22px;padding:28px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  @media (hover:hover){ .member:hover{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(0,0,0,.25)} }
   .member .av{position:relative;overflow:hidden;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--avbg);color:#fff;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:500;font-size:28px;letter-spacing:-.02em;box-shadow:0 0 0 2px var(--snow),0 0 0 4px var(--green)}
   .member .av::before{content:attr(data-i)} .member .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .member h3{font-size:21px;font-weight:700}
   .member .role{margin-top:3px;color:var(--green);font-weight:700;font-size:14px}
   .member .what{margin-top:8px;color:var(--mut);font-size:15px;line-height:1.5}
-  @media (max-width:860px){ .about .cols{grid-template-columns:1fr} .about h2{max-width:none} }
-  @media (max-width:520px){ .member{padding:18px 18px;gap:16px} .member .av{width:64px;height:64px;font-size:22px} }
+  @media (max-width:960px){ .team{grid-template-columns:1fr} .member{flex-direction:row;align-items:flex-start;gap:20px} }
+  @media (max-width:860px){ .about .cols{grid-template-columns:1fr;align-items:start} .about h2{max-width:none} }
+  @media (max-width:520px){ .member{padding:18px 18px;gap:16px} .member .av{width:64px;height:64px;font-size:22px} .facts span{font-size:14px} }
   .steps{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s;list-style:none}
   .step{background:var(--surf);border-radius:20px;padding:26px 24px 30px;counter-increment:s}
   .step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--avbg);color:#fff;font-weight:700;font-size:14px}
@@ -185,7 +232,24 @@
   .contact h2{margin-top:26px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:clamp(40px,4.6vw,66px);line-height:1.08;letter-spacing:-.03em;max-width:13ch}
   .contact .intro{margin-top:22px;color:var(--cmut);font-size:clamp(17px,1.5vw,20px);line-height:1.6;max-width:36ch}
   .cinfo{list-style:none;margin-top:clamp(36px,5vw,56px);display:grid;gap:26px}
-  .cinfo a{display:flex;align-items:center;gap:20px;text-decoration:none;color:inherit}
+  .cinfo a{display:flex;align-items:center;gap:20px;text-decoration:none;color:inherit;padding:10px;margin:-10px;border-radius:20px;transition:background .25s}
+  @media (hover:hover){ .cinfo a:hover{background:var(--ccard)} }
+  .cinfo .go{margin-left:auto;flex:none;width:20px;height:20px;fill:none;stroke:var(--cmut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s,stroke .25s}
+  @media (hover:hover){ .cinfo a:hover .go{transform:translateX(4px);stroke:var(--green)} }
+  .cmap{margin-top:clamp(32px,4vw,44px);border-radius:20px;overflow:hidden;border:1px solid var(--cline);aspect-ratio:16/9;background:var(--ccard)}
+  .cmap iframe{width:100%;height:100%;border:0;display:block}
+  html[data-theme=dark] .cmap iframe{filter:invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9)}
+  .quote .fh{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:600;letter-spacing:-.02em;font-size:clamp(22px,2vw,28px)}
+  .quote .fh + p{margin-top:-12px;color:var(--cmut);font-size:15px;line-height:1.5}
+  .need{border:0;min-width:0}
+  .need legend{padding:0;margin-bottom:12px;font-size:17px;font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{position:relative;cursor:pointer}
+  .chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+  .chips span{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;border:1px solid var(--cline);background:var(--cfield);font-size:15px;font-weight:500;transition:background .2s,border-color .2s,color .2s}
+  .chips label:hover span{border-color:var(--green)}
+  .chips input:checked + span{background:var(--green);border-color:var(--green);color:#fff}
+  .chips input:focus-visible + span{outline:2px solid var(--glow);outline-offset:2px}
   .cinfo .tile{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--ctile);box-shadow:0 1px 2px rgba(0,0,0,.05)}
   .cinfo .tile svg{width:28px;height:28px;fill:var(--green)}
   .cinfo small{display:block;font-size:16px;color:var(--cmut)}
@@ -223,8 +287,8 @@
 <header id="hdr">
   <nav class="side left" id="navL" aria-label="Main">
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
-    <div class="pill"><a href="#products">Parts</a><a href="#repair">Repair</a></div>
-    <div class="sheet" id="sheet"><a href="#products">Parts</a><a href="#repair">Repair</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
+    <div class="pill"><a href="#products">Parts</a><a href="#repair">Repair <em class="soon">Soon</em></a></div>
+    <div class="sheet" id="sheet"><a href="#products">Parts</a><a href="#repair">Repair <em class="soon">Soon</em></a><a href="#about">About us</a><a href="#contact">Contact</a></div>
   </nav>
   <a class="brand" href="#story" aria-label="Nepal EV Hub home"><img src="assets/logo_white_text.svg" alt="Nepal EV Hub"></a>
   <nav class="side right" id="navR" aria-label="Company"><div class="pill"><a href="#about">About us</a><a href="#contact">Contact</a></div>
@@ -240,7 +304,7 @@
   <div class="panel" data-at="1">
     <small>Nepal EV Hub</small>
     <h2 class="display">Lit, armoured and looked after.</h2>
-    <p>Accessories, protection and repairs for electric cars in Nepal. Keep scrolling to see every part we fit.</p>
+    <p>Accessories and protection for electric cars in Nepal, with repairs coming soon. Keep scrolling to see every part we fit.</p>
   </div>
   <div class="panel" data-at="2">
     <small>Headlights</small>
@@ -294,15 +358,15 @@
     <div class="row"><a class="btn" href="#products">See all parts</a><a class="btn glass" href="#contact">Get a quote</a></div>
   </div>
   <div class="panel" data-at="12">
-    <small>Workshop</small>
-    <h2 class="display">And when it breaks, we fix it.</h2>
-    <p>Fault finding, electrical repairs and installs, done by people who work on EVs every day.</p>
-    <div class="row"><a class="btn" href="#repair">How repairs work</a></div>
+    <small>Coming soon</small>
+    <h2 class="display">Repairs are on the way.</h2>
+    <p>We're setting up EV fault finding and electrical repairs. Until then, we supply and fit every part you've just seen.</p>
+    <div class="row"><a class="btn" href="#repair">See the plan</a></div>
   </div>
   <div class="panel" data-at="13">
     <small>Nepal EV Hub</small>
     <h2 class="display">Drive in. We'll take it from here.</h2>
-    <p>Book a fitting or a repair. Call or message us and we'll find you a time.</p>
+    <p>Book a fitting. Call or message us and we'll find you a time.</p>
     <div class="row"><a class="btn" href="tel:+9779813136342">Call us</a><a class="btn glass" href="#contact">Get a quote</a></div>
   </div>
 
@@ -311,7 +375,7 @@
 </section>
 
 <section class="statement" aria-label="About us">
-  <p class="display" id="say">We sell the lights, mats, armour, cameras and chargers that make an electric car yours, and we repair the car they go on.</p>
+  <p class="display" id="say">We sell the lights, mats, armour, cameras and chargers that make an electric car yours. Repairs are coming soon.</p>
 </section>
 
 <section class="products" id="products">
@@ -380,8 +444,9 @@
 
 <section class="repair" id="repair">
   <div class="wrap">
-    <h2 class="display">How a repair works</h2>
-    <p class="lead">No guessing and no surprise bills. You hear what's wrong and what it costs before we start.</p>
+    <p class="soonbadge"><span>Coming soon</span></p>
+    <h2 class="display">How repairs will work</h2>
+    <p class="lead">We're setting up our EV repair workshop. This is the plan for when it opens: no guessing and no surprise bills. For now, we supply and fit parts.</p>
     <ol class="steps">
       <li class="step"><h3>Bring it in</h3><p>Call or message us and drive the car to the workshop.</p></li>
       <li class="step"><h3>We find the fault</h3><p>We test the car and find what's actually wrong.</p></li>
@@ -394,16 +459,25 @@
 <section class="about" id="about">
   <div class="wrap">
     <div class="cols">
-      <div class="story">
-        <h2 class="display">About Nepal EV Hub</h2>
-        <p>We started in 2026 to look after electric cars in Nepal. We supply the lights, mats, armour, cameras and chargers that make an EV yours, fit them properly, and repair the car when something goes wrong.</p>
+      <div class="story rv">
+        <span class="eyebrow">About us</span>
+        <h2 class="display">A workshop made for electric cars</h2>
+        <p>Nepal EV Hub started in 2026 to look after electric cars in Nepal. We supply the lights, mats, armour, cameras and chargers that make an EV yours and fit them properly. Repairs are coming soon.</p>
         <p>One team, one workshop, and a clear price before any work starts.</p>
-        <span class="est">Established 2026</span>
       </div>
+      <ul class="facts" aria-label="Nepal EV Hub at a glance">
+        <li class="rv"><b>2026</b><span>Founded in Suryabinayak, Bhaktapur</span></li>
+        <li class="rv"><b>12</b><span>Parts and accessories we supply and fit</span></li>
+        <li class="rv"><b>1<em>.</em></b><span>Team and workshop, from first call to handover</span></li>
+        <li class="rv"><b>0</b><span>Jobs started before you approve the price</span></li>
+      </ul>
+    </div>
+    <h3 class="gh">The team<span>The people you deal with, from the first call to the finished job.</span></h3>
+    <div>
       <ul class="team" id="team" aria-label="Key members">
-        <li class="member"><span class="av" data-i="BT"><img src="assets/team/basant.jpg" alt="Basant Tamang" loading="lazy" onerror="this.remove()"></span><div><h3>Basant Tamang</h3><p class="role">Chief Executive Officer</p><p class="what">Leads the company and sets its direction. Looks after our suppliers and partners and makes sure every customer is treated well.</p></div></li>
-        <li class="member"><span class="av" data-i="ST"><img src="assets/team/sachin.jpg" alt="Sachin Thing" loading="lazy" onerror="this.remove()"></span><div><h3>Sachin Thing</h3><p class="role">Chief Financial Officer</p><p class="what">Looks after pricing, budgets and payments, so every quote is clear and fair before any work starts.</p></div></li>
-        <li class="member"><span class="av" data-i="AL"><img src="assets/team/aashish.jpg" alt="Aashish Lama" loading="lazy" onerror="this.remove()"></span><div><h3>Aashish Lama</h3><p class="role">Chief Marketing Officer</p><p class="what">Runs our brand and marketing. Helps customers find us and choose the right upgrades for their car.</p></div></li>
+        <li class="member rv"><span class="av" data-i="BT"><img src="assets/team/basant.jpg" alt="Basant Tamang" loading="lazy" onerror="this.remove()"></span><div><h3>Basant Tamang</h3><p class="role">Chief Executive Officer</p><p class="what">Leads the company and sets its direction. Looks after our suppliers and partners and makes sure every customer is treated well.</p></div></li>
+        <li class="member rv"><span class="av" data-i="ST"><img src="assets/team/sachin.jpg" alt="Sachin Thing" loading="lazy" onerror="this.remove()"></span><div><h3>Sachin Thing</h3><p class="role">Chief Financial Officer</p><p class="what">Looks after pricing, budgets and payments, so every quote is clear and fair before any work starts.</p></div></li>
+        <li class="member rv"><span class="av" data-i="AL"><img src="assets/team/aashish.jpg" alt="Aashish Lama" loading="lazy" onerror="this.remove()"></span><div><h3>Aashish Lama</h3><p class="role">Chief Marketing Officer</p><p class="what">Runs our brand and marketing. Helps customers find us and choose the right upgrades for their car.</p></div></li>
       </ul>
     </div>
   </div>
@@ -412,24 +486,36 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="cwrap">
-      <div>
+      <div class="rv">
+        <span class="eyebrow">Contact us</span>
         <h2>How can we help you today?</h2>
         <p class="intro">Tell us your car and what you need. We reply with a price and a fitting time, or call us and talk to the team.</p>
         <ul class="cinfo">
-          <li><a href="mailto:nepalevhub4@gmail.com"><span class="tile"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v.3l-9 5.6-9-5.6z"/><path d="M3 9.2V17.5A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.2l-8.5 5.3a1 1 0 0 1-1 0z"/></svg></span><span><small>Email:</small><strong>nepalrvhub4@gmail.com</strong></span></a></li>
-          <li><a href="tel:+9779813136342"><span class="tile"><svg viewBox="0 0 24 24"><path d="M6.6 3.2 9 2.6a1.3 1.3 0 0 1 1.5.8l1.2 3a1.3 1.3 0 0 1-.4 1.5L9.6 9.3a10.5 10.5 0 0 0 5.1 5.1l1.4-1.7a1.3 1.3 0 0 1 1.5-.4l3 1.2a1.3 1.3 0 0 1 .8 1.5l-.6 2.4a2 2 0 0 1-2 1.6C10.2 19 5 13.8 5 5.2a2 2 0 0 1 1.6-2z"/><path d="M14.5 3.5a6.5 6.5 0 0 1 6 6M14.5 6.6a3.5 3.5 0 0 1 2.9 2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--green)"/></svg></span><span><small>Phone:</small><strong>+977 981-3136342</strong></span></a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&query=Suryabinayak+Bhaktapur+Nepal" target="_blank" rel="noopener"><span class="tile"><svg viewBox="0 0 24 24"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.4 6.4 11.6 6.7 11.9a1.2 1.2 0 0 0 1.6 0c.3-.3 6.7-6.5 6.7-11.9A7.5 7.5 0 0 0 12 2zm0 10.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg></span><span><small>Location:</small><strong>Suryabinayak-6, Bhaktapur, Nepal</strong></span></a></li>
+          <li><a href="mailto:nepalevhub4@gmail.com"><span class="tile"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v.3l-9 5.6-9-5.6z"/><path d="M3 9.2V17.5A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.2l-8.5 5.3a1 1 0 0 1-1 0z"/></svg></span><span><small>Email:</small><strong>nepalevhub4@gmail.com</strong></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="tel:+9779813136342"><span class="tile"><svg viewBox="0 0 24 24"><path d="M6.6 3.2 9 2.6a1.3 1.3 0 0 1 1.5.8l1.2 3a1.3 1.3 0 0 1-.4 1.5L9.6 9.3a10.5 10.5 0 0 0 5.1 5.1l1.4-1.7a1.3 1.3 0 0 1 1.5-.4l3 1.2a1.3 1.3 0 0 1 .8 1.5l-.6 2.4a2 2 0 0 1-2 1.6C10.2 19 5 13.8 5 5.2a2 2 0 0 1 1.6-2z"/><path d="M14.5 3.5a6.5 6.5 0 0 1 6 6M14.5 6.6a3.5 3.5 0 0 1 2.9 2.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--green)"/></svg></span><span><small>Phone:</small><strong>+977 981-3136342</strong></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Suryabinayak+Bhaktapur+Nepal" target="_blank" rel="noopener"><span class="tile"><svg viewBox="0 0 24 24"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.4 6.4 11.6 6.7 11.9a1.2 1.2 0 0 0 1.6 0c.3-.3 6.7-6.5 6.7-11.9A7.5 7.5 0 0 0 12 2zm0 10.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg></span><span><small>Location:</small><strong>Suryabinayak-6, Bhaktapur, Nepal</strong></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         </ul>
+        <div class="cmap"><iframe title="Map: Suryabinayak-6, Bhaktapur, Nepal" src="https://maps.google.com/maps?q=Suryabinayak-6%2C%20Bhaktapur%2C%20Nepal&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       </div>
-      <form class="quote" id="quote" novalidate>
-        <label class="f">Your Name<i>*</i><input class="t" name="name" autocomplete="name" placeholder="Enter your full name" required></label>
+      <form class="quote rv" id="quote" novalidate>
+        <h3 class="fh">Get a price</h3>
+        <p>Fill this in and your email app opens with the message ready to send.</p>
+        <fieldset class="need">
+          <legend>What do you need?</legend>
+          <div class="chips">
+            <label><input type="radio" name="need" value="Parts and fitting" checked><span>Parts and fitting</span></label>
+            <label><input type="radio" name="need" value="Repair (coming soon)"><span>Repair (coming soon)</span></label>
+            <label><input type="radio" name="need" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <label class="f">Your name<i>*</i><input class="t" name="name" autocomplete="name" placeholder="Enter your full name" required></label>
         <label class="f">Email<i>*</i><input class="t" type="email" name="email" autocomplete="email" placeholder="Enter email" required></label>
         <label class="f">Phone number<i>*</i>
           <span class="tel"><select name="cc" aria-label="Country code"><option value="+977">NP +977</option><option value="+91">IN +91</option><option value="+971">AE +971</option><option value="+61">AU +61</option><option value="+44">UK +44</option><option value="+1">US +1</option></select><input class="t" type="tel" name="phone" autocomplete="tel-national" placeholder="Enter phone number" required></span>
         </label>
         <label class="f">Car model<input class="t" name="car" placeholder="For example, Byd Atto 2"></label>
         <label class="f">Message<i>*</i><textarea name="msg" placeholder="Parts you want fitted, a fault to check, or a question..." required></textarea></label>
-        <div class="send"><button class="btn" type="submit">Submit</button></div>
+        <div class="send"><button class="btn" type="submit">Send enquiry</button><p class="note" id="qnote" role="status">Or call us on <a href="tel:+9779813136342">981-3136342</a>.</p></div>
       </form>
     </div>
     <div class="fine">
@@ -1084,23 +1170,31 @@ const railDots = [...rail.children];
   document.getElementById('quote').addEventListener('submit', e => {
     e.preventDefault(); const form = e.target;
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    const f = new FormData(form), name = (f.get('name') || '').trim(), car = (f.get('car') || '').trim();
-    const body = `Hello Nepal EV Hub,\n\n${f.get('msg')}\n\nName: ${name}\nEmail: ${f.get('email')}\nPhone: ${f.get('cc')} ${f.get('phone')}\nCar: ${car || '-'}`;
-    location.href = 'mailto:nepalrvhub4@gmail.com?subject=' + encodeURIComponent('Enquiry from ' + name + (car ? ' (' + car + ')' : '')) + '&body=' + encodeURIComponent(body);
-    const q = document.getElementById('qnote'); q.classList.add('sent'); q.textContent = 'Your email app should open with the message. If it does not, email nepalrvhub4@gmail.com or call 981-3136342.';
+    const EMAIL = 'nepalevhub4@gmail.com';
+    const f = new FormData(form), name = (f.get('name') || '').trim(), car = (f.get('car') || '').trim(), need = f.get('need') || 'Enquiry';
+    const body = `Hello Nepal EV Hub,\n\n${f.get('msg')}\n\nNeed: ${need}\nName: ${name}\nEmail: ${f.get('email')}\nPhone: ${f.get('cc')} ${f.get('phone')}\nCar: ${car || '-'}`;
+    location.href = `mailto:${EMAIL}?subject=` + encodeURIComponent(`${need}: ${name}` + (car ? ` (${car})` : '')) + '&body=' + encodeURIComponent(body);
+    const q = document.getElementById('qnote'); q.classList.add('sent'); q.textContent = `Your email app should open with the message. If it does not, email ${EMAIL} or call 981-3136342.`;
   });
 
   ScrollTrigger.create({ trigger: '#story', start: 'top top', end: 'bottom 55%', onToggle: self => { if (self.isActive) links.forEach(l => l.classList.remove('cur')); } });
 }
+// About + Contact: content rises into place as it scrolls into view (skipped for reduced motion)
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.set('.rv', { opacity: 0, y: 32 });
+  ScrollTrigger.batch('.rv', { start: 'top 90%', once: true,
+    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, overwrite: true, clearProps: 'transform' }) });   // clear so CSS hover lifts still work
+}
 const navL = document.getElementById('navL'), navR = document.getElementById('navR'), hint = document.getElementById('hint');
 
 let vw = 1, vh = 1, textEdge = 8;
+const cardPanels = matchMedia('(max-width:760px), (max-width:1100px) and (orientation:portrait)');   // story text shown as a bottom card (same queries as the CSS)
 function resize() {
   vw = canvas.clientWidth; vh = canvas.clientHeight;
   renderer.setSize(vw, vh, false); composer.setSize(vw, vh); bloom.setSize(vw, vh);
   camera.aspect = vw / vh; camera.updateProjectionMatrix();
   for (const t of tagDefs) t.w = 0;   // re-measure caption boxes
-  textEdge = vw > 760 ? Math.max(...panels.map(p => p.offsetLeft + p.offsetWidth)) + 16 : 8;   // captions stay clear of the story text
+  textEdge = !cardPanels.matches ? Math.max(...panels.map(p => p.offsetLeft + p.offsetWidth)) + 16 : 8;   // captions stay clear of the story text
 }
 addEventListener('resize', resize);
 
