@@ -1,0 +1,24 @@
+{
+  "name": "nepalevhub",
+  "version": "1.0.0",
+  "description": "Website for Nepal EV Hub, Suryabinayak-6, Bhaktapur: EV parts, accessories and repairs.",
+  "homepage": "https://github.com/basanttamang/nepalevhub#readme",
+  "bugs": {
+    "url": "https://github.com/basanttamang/nepalevhub/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/basanttamang/nepalevhub.git"
+  },
+  "license": "ISC",
+  "author": "Basant Tamang",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "http-server -p 8080 -c-1",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

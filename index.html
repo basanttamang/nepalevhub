@@ -78,6 +78,9 @@
   }
 
   /* pinned 3D story */
+  html.lenis, html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto !important}
+  .lenis.lenis-stopped{overflow:hidden}
   #story{position:relative;height:100vh;height:100svh;overflow:hidden;color:#fff;background:var(--void)}
   #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
   #loading{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.55);display:grid;gap:10px;justify-items:center}
@@ -410,7 +413,6 @@
   <div class="wrap">
     <div class="cwrap">
       <div>
-        <span class="cbadge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span>
         <h2>How can we help you today?</h2>
         <p class="intro">Tell us your car and what you need. We reply with a price and a fitting time, or call us and talk to the team.</p>
         <ul class="cinfo">
@@ -420,17 +422,14 @@
         </ul>
       </div>
       <form class="quote" id="quote" novalidate>
-        <div class="row2">
-          <label class="f">First name<i>*</i><input class="t" name="first" autocomplete="given-name" required></label>
-          <label class="f">Last name<i>*</i><input class="t" name="last" autocomplete="family-name" required></label>
-        </div>
+        <label class="f">Your name<i>*</i><input class="t" name="name" autocomplete="name" placeholder="Enter your full name" required></label>
         <label class="f">Email<i>*</i><input class="t" type="email" name="email" autocomplete="email" placeholder="Enter email" required></label>
         <label class="f">Phone number<i>*</i>
           <span class="tel"><select name="cc" aria-label="Country code"><option value="+977">NP +977</option><option value="+91">IN +91</option><option value="+971">AE +971</option><option value="+61">AU +61</option><option value="+44">UK +44</option><option value="+1">US +1</option></select><input class="t" type="tel" name="phone" autocomplete="tel-national" placeholder="Enter phone number" required></span>
         </label>
-        <label class="f">Car model<input class="t" name="car" placeholder="For example, Zeekr 7X"></label>
+        <label class="f">Car model<input class="t" name="car" placeholder="For example, Byd Atto 2"></label>
         <label class="f">Message<i>*</i><textarea name="msg" placeholder="Parts you want fitted, a fault to check, or a question..." required></textarea></label>
-        <div class="send"><button class="btn" type="submit">Submit</button><p class="note" id="qnote">Opens your email app with the message ready to send.</p></div>
+        <div class="send"><button class="btn" type="submit">Submit</button></div>
       </form>
     </div>
     <div class="fine">
@@ -1042,13 +1041,13 @@ function setup(gltf) {
 
 // ---------------- scroll (GSAP ScrollTrigger) ----------------
 if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {   // inertial wheel scrolling
-  const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.85, touchMultiplier: 1.1 });
+  const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9, touchMultiplier: 1.1, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(time => lenis.raf(time * 1000)); gsap.ticker.lagSmoothing(0);
   window.__lenis = lenis;
 }
 gsap.to(state, { s: STAGES, ease: 'none',
-  scrollTrigger: { trigger: '#story', start: 'top top', end: () => '+=' + innerHeight * 14, pin: true, scrub: 0.6 } });
+  scrollTrigger: { trigger: '#story', start: 'top top', end: () => '+=' + innerHeight * 14, pin: true, scrub: true } });   // no extra scrub lag: Lenis + the followers in frame() already smooth it
 const say = document.getElementById('say');
 say.innerHTML = say.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
 gsap.to('#say .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 60%', scrub: true } });
@@ -1058,6 +1057,7 @@ ScrollTrigger.create({ trigger: '#products', start: 'top 60px', endTrigger: '#co
 const panels = [...document.querySelectorAll('.panel')];
 const rail = document.getElementById('rail');
 for (let i = 1; i <= STAGES; i++) rail.appendChild(document.createElement('i'));
+const railDots = [...rail.children];
 // nav: smooth anchor scroll, current-section highlight, phone menu
 {
   const links = [...document.querySelectorAll('header .pill a, header .sheet a')], burger = document.getElementById('burger'), menu = document.getElementById('sheet');
@@ -1066,7 +1066,8 @@ for (let i = 1; i <= STAGES; i++) rail.appendChild(document.createElement('i'));
   document.querySelectorAll('header a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const h = a.getAttribute('href'), t = document.querySelector(h); if (!t) return;
     e.preventDefault(); setMenu(false);
-    if (window.__lenis) window.__lenis.scrollTo(h === '#story' ? 0 : t, { duration: 1.4, offset: h === '#story' ? 0 : -96 });
+    if (window.__lenis) window.__lenis.scrollTo(h === '#story' ? 0 : t, { duration: 1.6, offset: h === '#story' ? 0 : -96,
+      easing: x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 });   // ease in and out instead of a sudden launch
     else t.scrollIntoView({ behavior: 'smooth' });
   }));
   ['products', 'repair', 'about', 'team', 'contact'].forEach(id => ScrollTrigger.create({ trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
@@ -1083,7 +1084,7 @@ for (let i = 1; i <= STAGES; i++) rail.appendChild(document.createElement('i'));
   document.getElementById('quote').addEventListener('submit', e => {
     e.preventDefault(); const form = e.target;
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    const f = new FormData(form), name = `${f.get('first')} ${f.get('last')}`.trim(), car = (f.get('car') || '').trim();
+    const f = new FormData(form), name = (f.get('name') || '').trim(), car = (f.get('car') || '').trim();
     const body = `Hello Nepal EV Hub,\n\n${f.get('msg')}\n\nName: ${name}\nEmail: ${f.get('email')}\nPhone: ${f.get('cc')} ${f.get('phone')}\nCar: ${car || '-'}`;
     location.href = 'mailto:nepalrvhub4@gmail.com?subject=' + encodeURIComponent('Enquiry from ' + name + (car ? ' (' + car + ')' : '')) + '&body=' + encodeURIComponent(body);
     const q = document.getElementById('qnote'); q.classList.add('sent'); q.textContent = 'Your email app should open with the message. If it does not, email nepalrvhub4@gmail.com or call 981-3136342.';
@@ -1112,7 +1113,7 @@ let smoothS = 0, s1 = 0; const perf = { n: -60, sum: 0, good: 0 };   // skip war
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   if (FORCE !== null) state.s = s1 = smoothS = +FORCE;
-  const kf = 1 - Math.exp(-dt * 8.5);                        // two followers in a row: speed ramps in and out, never snaps
+  const kf = 1 - Math.exp(-dt * 7.5);                       // two followers in a row: speed ramps in and out, never snaps
   s1 += (state.s - s1) * kf; smoothS += (s1 - smoothS) * kf;
   if (Math.abs(state.s - smoothS) < 1e-4) s1 = smoothS = state.s;
   const S = smoothS;
@@ -1210,7 +1211,7 @@ function frame() {
   brandImg.style.transform = `translateY(${10 * (1 - ramp(S, 0, 0.5))}px) scale(${1 + 0.75 * (1 - ramp(S, 0, 0.5))})`;
   navL.classList.toggle('on', after); navR.classList.toggle('on', after); hdr.classList.toggle('solid', S >= STAGES - 0.05 || scrollY > innerHeight * 14);
   rail.classList.toggle('on', after);
-  [...rail.children].forEach((el, n) => el.classList.toggle('on', Math.round(S) === n + 1));
+  railDots.forEach((el, n) => el.classList.toggle('on', Math.round(S) === n + 1));
   hint.style.opacity = 1 - ramp(S, 0, 0.2);
 
   // labels
@@ -1223,7 +1224,8 @@ function frame() {
     for (const o of tg.objs) { o.getWorldPosition(tgt); const d = tgt.distanceToSquared(camera.position); if (d < bd) { bd = d; best = o; } }
     best.getWorldPosition(v); v.project(camera);
     const x = (v.x * .5 + .5) * vw, y = (-v.y * .5 + .5) * vh;
-    tg.sx = tg.sx === undefined ? x : lerp(tg.sx, x, 0.5); tg.sy = tg.sy === undefined ? y : lerp(tg.sy, y, 0.5);
+    const kt = 1 - Math.exp(-dt * 40);               // same follow speed at 60 Hz and 120 Hz
+    tg.sx = tg.sx === undefined ? x : lerp(tg.sx, x, kt); tg.sy = tg.sy === undefined ? y : lerp(tg.sy, y, kt);
     const op = v.z < 1 ? show : 0;
     tg.el.style.opacity = op;
     tg.el.style.transform = `translate3d(${tg.sx.toFixed(1)}px,${tg.sy.toFixed(1)}px,0)`;
@@ -1264,8 +1266,8 @@ function frame() {
     if (np !== PR) { PR = np; renderer.setPixelRatio(PR); composer.setPixelRatio(PR); resize(); }
   }
 }
-function loop() { frame(); requestAnimationFrame(loop); }
-resize(); loop();
+// draw on GSAP's ticker, right after Lenis + ScrollTrigger update, so every frame renders the newest scroll position
+resize(); gsap.ticker.add(frame);
 </script>
 </body>
 </html>
